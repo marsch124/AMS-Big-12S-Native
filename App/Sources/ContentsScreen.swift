@@ -39,6 +39,28 @@ struct ContentsScreen: View {
                     }
                 }
             }
+            let shown2 = store.rows(.highlights).sorted { $0.s("createdAt") > $1.s("createdAt") }.compactMap { r -> (Rec, String, Int)? in
+                guard let h = ReaderLogic.resolved([r], sectionId: r.s("sectionId")).first else { return nil }
+                return (r, ReaderLogic.text(of: h, sectionId: r.s("sectionId")), h.para)
+            }
+            if !shown2.isEmpty {
+                Section("Highlights") {
+                    ForEach(shown2, id: \.0.id) { r, words, para in
+                        Button { router.read(r.s("sectionId"), para: para) } label: {
+                            HStack(alignment: .top, spacing: 10) {
+                                Image(systemName: "circle.fill").font(.caption).foregroundStyle(ReaderLogic.colour(r.s("color"))).padding(.top, 4)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(lib.place(r.s("sectionId"))).font(.subheadline.weight(.medium)).foregroundStyle(.primary)
+                                    Text(Notes.firstWords(words, 20)).font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                                }
+                            }
+                            .frame(minHeight: 44, alignment: .leading)
+                        }
+                        .accessibilityIdentifier("highlight-\(r.id)")
+                        .swipeActions { Button("Remove", role: .destructive) { store.remove(.highlights, r.id, toast: "Highlight removed") } }
+                    }
+                }
+            }
             group("Before the chapters", lib.sections.filter { $0.kind == "front" })
             group("The chapters", lib.sections.filter { $0.kind == "chapter" })
             group("The personal stories", lib.sections.filter { $0.kind == "story" || $0.kind == "part" })
@@ -52,6 +74,18 @@ struct ContentsScreen: View {
         if !items.isEmpty {
             Section(title) {
                 ForEach(items) { s in
+                  HStack(spacing: 0) {
+                    if s.kind == "story" {
+                        let read = ReaderLogic.isRead(s.id, in: store.list("storiesRead"))
+                        Button { store.set("storiesRead", ReaderLogic.toggled(s.id, in: store.list("storiesRead"))) } label: {
+                            Image(systemName: read ? "checkmark.circle.fill" : "circle").font(.title3)
+                                .foregroundStyle(read ? Theme.read : Color.secondary)
+                                .frame(width: 44, height: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel(read ? "Read" : "Not read yet").accessibilityHint("Marks this story as read or not read")
+                        .accessibilityIdentifier("story-read-\(s.id)")
+                    }
                     Button { router.read(s.id, para: 0) } label: {
                         HStack(spacing: 10) {
                             if s.kind == "chapter", let n = s.number {
@@ -66,6 +100,7 @@ struct ContentsScreen: View {
                         }
                     }
                     .accessibilityIdentifier("section-\(s.id)")
+                  }
                 }
             }
         }
@@ -75,25 +110,46 @@ struct ContentsScreen: View {
 /// Search the book: every paragraph holding the words, grouped by chapter, the words marked.
 struct SearchScreen: View {
     @EnvironmentObject var router: Router
+    @EnvironmentObject var store: Store
     @State private var query = ""
     private let lib = Library.shared
 
     var body: some View {
-        let hits = lib.search(query)
+        let found = ReaderLogic.combinedSearch(query, notes: store.rows(.notes), lib: lib)
+        let hits = found.hits
         List {
             if query.trimmingCharacters(in: .whitespaces).count < 2 {
                 Text("Type two letters or more. Quotes and capitals do not matter.").font(.subheadline).foregroundStyle(.secondary)
-            } else if hits.isEmpty {
-                Text("Nothing in the book matches “\(query)”.").font(.subheadline).foregroundStyle(.secondary)
+            } else if found.isEmpty {
+                Text("Nothing in your notes or the book matches “\(query)”.").font(.subheadline).foregroundStyle(.secondary)
                     .accessibilityIdentifier("search-empty")
             } else {
-                Text(hits.count >= 300 ? "300 or more places" : hits.count == 1 ? "1 place" : "\(hits.count) places")
-                    .font(.caption).foregroundStyle(.secondary)
-                ForEach(Array(Dictionary(grouping: hits, by: \.sectionId).sorted { (lib.sectionNumber($0.key) ?? 0) < (lib.sectionNumber($1.key) ?? 0) }), id: \.key) { sid, items in
-                    Section(lib.place(sid)) {
-                        ForEach(items) { h in
-                            Button { router.read(h.sectionId, para: h.paraIndex) } label: {
-                                Text(marked(snippet(h.text))).font(Theme.bookFont(size: 15, serif: true)).foregroundStyle(.primary)
+                if !found.notes.isEmpty {
+                    Section("Your notes") {
+                        ForEach(found.notes) { n in
+                            Button { router.open(.note(n.id)) } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(marked(snippet(n.s("body")))).font(.subheadline).foregroundStyle(.primary)
+                                    if let p = Notes.place(n) { Text(lib.place(p.sectionId)).font(.caption).foregroundStyle(.secondary) }
+                                }
+                                .frame(minHeight: 44, alignment: .leading)
+                            }
+                            .accessibilityIdentifier("search-note-\(n.id)")
+                        }
+                    }
+                }
+                if !hits.isEmpty {
+                    Section("In the book") {
+                        Text(hits.count >= 300 ? "300 or more places" : hits.count == 1 ? "1 place" : "\(hits.count) places")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    ForEach(Array(Dictionary(grouping: hits, by: \.sectionId).sorted { (lib.sectionNumber($0.key) ?? 0) < (lib.sectionNumber($1.key) ?? 0) }), id: \.key) { sid, items in
+                        Section(lib.place(sid)) {
+                            ForEach(items) { h in
+                                Button { router.read(h.sectionId, para: h.paraIndex) } label: {
+                                    Text(marked(snippet(h.text))).font(Theme.bookFont(size: 15, serif: true)).foregroundStyle(.primary)
+                                        .frame(minHeight: 44, alignment: .leading)
+                                }
                             }
                         }
                     }
@@ -101,7 +157,7 @@ struct SearchScreen: View {
             }
         }
         .listStyle(.insetGrouped)
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search the book")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search the book and your notes")
         .navigationTitle("Search")
     }
 
