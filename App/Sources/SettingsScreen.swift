@@ -9,6 +9,8 @@ struct SettingsScreen: View {
     @State private var importResult: String?
     @State private var editingList: ListKey?
     @State private var restoreCopy: URL?
+    @State private var pdfLast = Monthly.lastText()
+    @AppStorage(Onboarding.seenKey) private var welcomeSeen = false
 
     var body: some View {
         Form {
@@ -87,6 +89,10 @@ struct SettingsScreen: View {
                     else { exportDoc = BackupDoc(data: store.exportBackup()) }
                 } label: { Label("Create backup", systemImage: "square.and.arrow.up") }
                     .accessibilityIdentifier("export-backup")
+                Button { makePDF() } label: { Label("Make the readable PDF now", systemImage: "doc.richtext") }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("make-monthly-pdf")
+                Text("Last: \(pdfLast)").font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("monthly-pdf-last")
                 if let importResult { Text(importResult).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("import-result") }
             } header: { Text("Backup and restore") } footer: {
                 Text("A backup is one file with your notes, bookmarks, step work, cravings, meetings, check-ins, messages, where you are and your settings. Bringing one in keeps what is here; if a note exists in both places, the newest wins. Your step work can be personal — keep the file somewhere only you can open.")
@@ -101,6 +107,12 @@ struct SettingsScreen: View {
                     }
                 }
             } header: { Text("Safety copies") } footer: { Text("The last 30 days, each one read back before it counts. Putting one back adds what it holds; nothing written since is lost.") }
+
+            Section {
+                Button { welcomeSeen = false } label: { Label("Show the welcome again", systemImage: "hand.wave") }
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("show-welcome")
+            }
 
             Section("Disclaimer") {
                 Text("This app was built by one person for their own use, and it is offered exactly as it is. No responsibility is taken for anything that follows from using it — not for anybody’s recovery, not for the suggestions in it, and not for what it does or fails to do.")
@@ -135,6 +147,15 @@ struct SettingsScreen: View {
         .confirmationDialog("Put this safety copy back?", isPresented: Binding(get: { restoreCopy != nil }, set: { if !$0 { restoreCopy = nil } }), titleVisibility: .visible) {
             Button("Put it back") { if let u = restoreCopy, store.restoreCopy(u) { store.showToast("Safety copy put back", action: "") } }
         } message: { Text("What it holds is added to what is here. Nothing you wrote since is removed.") }
+    }
+
+    private func makePDF() {
+        if let name = Monthly.make(store) {
+            pdfLast = Monthly.lastText()
+            let where_ = store.chosenFolder == nil ? "Safety copies" : "BU"
+            importResult = "Readable PDF saved in \(where_): \(name)"
+            store.showToast("Readable PDF saved in \(where_)", action: "")
+        } else { importResult = "The PDF could not be saved." }
     }
 
     private var firstDay: Binding<Date> {

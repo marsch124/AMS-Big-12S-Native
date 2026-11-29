@@ -14,5 +14,6 @@ struct Big12SApp: App {
                 .onAppear { UIApplication.shared.isIdleTimerDisabled = store.flag("keepAwake") }
                 .onChange(of: store.flag("keepAwake")) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
         }
+        .commands { AppCommands() }
     }
 }
