@@ -9,18 +9,51 @@ enum Notes {
     static func isLoose(_ n: Rec) -> Bool { isStandalone(n) && !isStep(n) && !isTradition(n) }
     static func isAnswer(_ n: Rec) -> Bool { isStep(n) && n.sOpt("questionId") != nil }
 
-    static let tagShort = ["sponsor": "Sponsor", "sponsee": "Sponsee", "meeting": "Meeting"]
-    static let filterLabels: [(String, String)] = [("all", "All"), ("sponsor", "Sponsor"), ("sponsee", "Sponsee"),
+    /// The people (and the meeting) a note can be brought up with — each has a waiting list.
+    static let talkTags = ["sponsor", "sponsee", "spouse", "meeting"]
+    static let tagShort = ["sponsor": "Sponsor", "sponsee": "Sponsee", "spouse": "Spouse", "meeting": "Meeting"]
+    static let filterLabels: [(String, String)] = [("all", "All"), ("sponsor", "Sponsor"), ("sponsee", "Sponsee"), ("spouse", "Spouse"),
                                                    ("meeting", "Meeting"), ("steps", "Steps"), ("own", "Reflections")]
     static func tagColor(_ tag: String) -> Color {
-        switch tag { case "sponsor": return Theme.sponsor; case "sponsee": return Theme.sponsee; case "meeting": return Theme.meeting; default: return Theme.notes }
+        switch tag { case "sponsor": return Theme.sponsor; case "sponsee": return Theme.sponsee; case "spouse": return Theme.spouse
+        case "meeting": return Theme.meeting; default: return Theme.notes }
     }
 
     /// Newest first (by when it last changed).
     @MainActor static func all() -> [Rec] {
         Store.shared.rows(.notes).sorted { ($0.s("updatedAt").isEmpty ? $0.s("createdAt") : $0.s("updatedAt")) > ($1.s("updatedAt").isEmpty ? $1.s("createdAt") : $1.s("updatedAt")) }
     }
-    @MainActor static func waiting(for tag: String) -> [Rec] { all().filter { $0.s("tag") == tag && $0.sOpt("discussedAt") == nil } }
+    /// What is still waiting for this person or meeting, in the order you put it (`talkOrder`).
+    @MainActor static func waiting(for tag: String) -> [Rec] { ordered(all().filter { $0.s("tag") == tag && $0.sOpt("discussedAt") == nil }) }
+
+    /// Notes you have put in order (`talkOrder`, a number) come first, lowest first; notes with no number yet follow, in the order given
+    /// (newest first). A note written later therefore joins the end of an arranged list.
+    static func ordered(_ notes: [Rec]) -> [Rec] {
+        let numbered = notes.enumerated().filter { $0.element.n("talkOrder") != nil }
+            .sorted { ($0.element.n("talkOrder")!, $0.offset) < ($1.element.n("talkOrder")!, $1.offset) }.map(\.element)
+        return numbered + notes.filter { $0.n("talkOrder") == nil }
+    }
+    /// The list after a drag: the same notes in the new order, each carrying its place as `talkOrder` 0, 1, 2 …
+    static func reordered(_ notes: [Rec], from: IndexSet, to: Int) -> [Rec] {
+        var l = ordered(notes)
+        l.move(fromOffsets: from, toOffset: to)
+        for i in l.indices { l[i].set("talkOrder", i) }
+        return l
+    }
+    /// Writes only the notes whose place changed.
+    @MainActor static func saveOrder(_ list: [Rec]) {
+        for n in list where Store.shared.row(.notes, n.id)?.n("talkOrder") != n.n("talkOrder") { Store.shared.save(.notes, n) }
+    }
+    /// Tick off / back on the list (the swipe, and the button on the card).
+    @MainActor static func toggleTalked(_ note: Rec) {
+        let done = note.sOpt("discussedAt") != nil
+        var n = note
+        n.set("discussedAt", done ? nil : ISO.string())
+        n.set("updatedAt", ISO.string())
+        Store.shared.save(.notes, n)
+        Store.shared.showToast(done ? "Back on the list" : "Ticked off", action: "")
+    }
+    @MainActor static func delete(_ note: Rec) { Store.shared.remove(.notes, note.id, toast: "Note deleted") }
 
     static func firstWords(_ text: String, _ n: Int) -> String {
         let words = text.split(whereSeparator: \.isWhitespace)
@@ -39,9 +72,9 @@ enum Notes {
 
     /// "To talk about with my sponsor" — the list as it goes into a message or a note app.
     @MainActor static func talkList(_ notes: [Rec], tag: String) -> String {
-        let heading = tag == "meeting" ? "To bring up at a meeting" : "To talk about with my " + (tag == "sponsor" ? "sponsor" : "sponsee")
+        let heading = tag == "meeting" ? "To bring up at a meeting" : "To talk about with my " + (["sponsor", "sponsee", "spouse"].contains(tag) ? tag : "sponsor")
         var lines = [heading, ""]
-        for n in notes {
+        for n in ordered(notes) {
             lines.append("• " + n.s("body"))
             if let p = place(n), let s = Library.shared.section(p.sectionId) {
                 lines.append("  " + s.title + " — “" + firstWords(s.paragraphs[p.para], 14) + "”")
@@ -55,27 +88,52 @@ struct NotesScreen: View {
     var initialFilter: String? = nil
     @EnvironmentObject var store: Store
     @EnvironmentObject var router: Router
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var filter = "all"
     @State private var query = ""
     @State private var editing: Rec?
     @State private var adding = false
+    @State private var arranging = false
+    @State private var selected: String?
+
+    private var wide: Bool { sizeClass == .regular }
 
     var body: some View {
         let notes = shown
+        Group {
+            if wide { threeColumns(notes) } else { compact(notes) }
+        }
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search your notes")
+        .navigationTitle("My notes")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { adding = true } label: { Image(systemName: "plus") }
+                    .accessibilityLabel("Add note").accessibilityIdentifier("notes-add")
+            }
+        }
+        .sheet(item: $editing) { NoteEditor(note: $0) }
+        .sheet(isPresented: $adding) { NoteEditor(note: nil, presetTag: Notes.talkTags.contains(filter) ? filter : "") }
+        .sheet(isPresented: $arranging) { NotesArrangeSheet(tag: filter, title: arrangeTitle) }
+        .onAppear { if let f = initialFilter { filter = f } }
+    }
+
+    // MARK: iPhone (and a narrow iPad): one list, filters on top
+
+    private func compact(_ notes: [Rec]) -> some View {
         List {
             Section {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(Notes.filterLabels, id: \.0) { key, label in
                             let on = key == filter
-                            let tint = key == "all" ? Theme.notes : key == "steps" ? Theme.steps : key == "own" ? Theme.notes : Notes.tagColor(key)
+                            let tint = filterTint(key)
                             Button { filter = key } label: {
                                 HStack(spacing: 4) {
                                     Text(label)
                                     if let c = count(key), c > 0 { Text("\(c)").font(.caption.weight(.bold)) }
                                 }
                                 .font(.subheadline.weight(on ? .semibold : .regular))
-                                .padding(.horizontal, 12).padding(.vertical, 6)
+                                .padding(.horizontal, 12).frame(minHeight: 44)
                                 .foregroundStyle(on ? .white : tint)
                                 .background(on ? tint : tint.opacity(0.12), in: Capsule())
                             }
@@ -86,36 +144,103 @@ struct NotesScreen: View {
                 }
                 .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
                 .listRowBackground(Color.clear)
-
-                if ["sponsor", "sponsee", "meeting"].contains(filter) {
-                    let waiting = notes.filter { $0.sOpt("discussedAt") == nil }
-                    if !waiting.isEmpty {
-                        Button("Copy this list") { copyOut(Notes.talkList(waiting, tag: filter), said: "List copied") }
-                            .accessibilityIdentifier("notes-copy")
-                    }
-                }
+                listTools(notes)
             }
-            if notes.isEmpty {
-                Text(query.isEmpty ? emptyCopy : "No notes match “\(query)”.")
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("notes-empty")
-            }
+            if notes.isEmpty { emptyLine }
             ForEach(notes) { n in
-                NoteCard(note: n, onEdit: { editing = n })
+                NoteCard(note: n, onEdit: { editing = n }).noteSwipeActions(n)
             }
         }
         .listStyle(.insetGrouped)
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search your notes")
-        .navigationTitle("My notes")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { adding = true } label: { Image(systemName: "plus") }
-                    .accessibilityLabel("Add note").accessibilityIdentifier("notes-add")
+    }
+
+    // MARK: iPad, regular width: filters | the list | the chosen note
+
+    private func threeColumns(_ notes: [Rec]) -> some View {
+        HStack(spacing: 0) {
+            List {
+                ForEach(Notes.filterLabels, id: \.0) { key, label in
+                    let on = key == filter
+                    Button { filter = key; selected = nil } label: {
+                        HStack {
+                            Text(label).font(.body.weight(on ? .semibold : .regular))
+                            Spacer()
+                            if let c = count(key), c > 0 { Text("\(c)").font(.subheadline.weight(.bold)) }
+                        }
+                        .foregroundStyle(on ? .white : filterTint(key)).frame(minHeight: 44)
+                    }
+                    .listRowBackground(on ? filterTint(key) : Color.clear)
+                    .accessibilityIdentifier("notes-filter-\(key)")
+                }
+            }
+            .listStyle(.sidebar).frame(width: 210)
+            Divider()
+            List(selection: $selected) {
+                Section { listTools(notes) }
+                if notes.isEmpty { emptyLine }
+                ForEach(notes) { n in
+                    VStack(alignment: .leading, spacing: 3) {
+                        HStack {
+                            Text(Notes.date(n.sOpt("updatedAt") ?? n.s("createdAt"))).font(.caption).foregroundStyle(.secondary)
+                            Spacer()
+                            if let t = Notes.tagShort[n.s("tag")] {
+                                Text(t).font(.caption2.weight(.semibold)).foregroundStyle(Notes.tagColor(n.s("tag")))
+                            }
+                        }
+                        Text(n.s("body")).font(.body).lineLimit(3)
+                            .foregroundStyle(n.sOpt("discussedAt") == nil ? .primary : .secondary)
+                    }
+                    .frame(minHeight: 44).tag(n.id)
+                    .noteSwipeActions(n)
+                    .accessibilityIdentifier("notes-row-\(n.id)")
+                }
+            }
+            .listStyle(.plain).frame(width: 360)
+            Divider()
+            ScrollView {
+                if let id = selected, let n = store.row(.notes, id) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Card { NoteCard(note: n, onEdit: { editing = n }) }
+                    }.padding(16).frame(maxWidth: 700)
+                } else {
+                    ContentUnavailableView("Choose a note", systemImage: "note.text", description: Text("Its words, where it came from and who it is for show here."))
+                        .padding(.top, 60)
+                }
+            }
+            .frame(maxWidth: .infinity).background(Color(.systemGroupedBackground))
+            .accessibilityIdentifier("notes-detail")
+        }
+    }
+
+    // MARK: Shared parts
+
+    /// Copy this list / Arrange, for the lists that wait for someone.
+    @ViewBuilder private func listTools(_ notes: [Rec]) -> some View {
+        if Notes.talkTags.contains(filter) {
+            let waiting = notes.filter { $0.sOpt("discussedAt") == nil }
+            if !waiting.isEmpty {
+                Button("Copy this list") { copyOut(Notes.talkList(waiting, tag: filter), said: "List copied") }
+                    .frame(minHeight: 44).accessibilityIdentifier("notes-copy")
+            }
+            if waiting.count > 1 {
+                Button("Arrange \u{2014} drag to put them in order", systemImage: "arrow.up.arrow.down") { arranging = true }
+                    .frame(minHeight: 44).accessibilityIdentifier("notes-arrange")
             }
         }
-        .sheet(item: $editing) { NoteEditor(note: $0) }
-        .sheet(isPresented: $adding) { NoteEditor(note: nil, presetTag: ["sponsor", "sponsee", "meeting"].contains(filter) ? filter : "") }
-        .onAppear { if let f = initialFilter { filter = f } }
+    }
+
+    private var emptyLine: some View {
+        Text(query.isEmpty ? emptyCopy : "No notes match \u{201C}\(query)\u{201D}.")
+            .font(.subheadline).foregroundStyle(.secondary)
+            .accessibilityIdentifier("notes-empty")
+    }
+
+    private func filterTint(_ key: String) -> Color {
+        key == "all" || key == "own" ? Theme.notes : key == "steps" ? Theme.steps : Notes.tagColor(key)
+    }
+
+    private var arrangeTitle: String {
+        switch filter { case "meeting": return "To bring up at a meeting"; case "sponsor", "sponsee", "spouse": return "To bring up with my \(filter)"; default: return "To bring up" }
     }
 
     private var shown: [Rec] {
@@ -132,14 +257,15 @@ struct NotesScreen: View {
             let title = Library.shared.section(n.s("sectionId"))?.title.lowercased() ?? ""
             return n.s("body").lowercased().contains(q) || title.contains(q)
         }
-        // What has been talked about sinks below what has not; newest first within each half.
-        return list.filter { $0.sOpt("discussedAt") == nil } + list.filter { $0.sOpt("discussedAt") != nil }
+        // What has been talked about sinks below what has not; a waiting list follows the order you gave it (talkOrder).
+        let waiting = list.filter { $0.sOpt("discussedAt") == nil }, done = list.filter { $0.sOpt("discussedAt") != nil }
+        return (Notes.talkTags.contains(filter) ? Notes.ordered(waiting) : waiting) + done
     }
 
     /// Each count is of exactly what its own list shows; for people, of what is still waiting.
     private func count(_ key: String) -> Int? {
         switch key {
-        case "sponsor", "sponsee", "meeting": return Notes.waiting(for: key).count
+        case "sponsor", "sponsee", "spouse", "meeting": return Notes.waiting(for: key).count
         case "steps": return store.rows(.notes).filter(Notes.isStep).count
         case "own": return store.rows(.notes).filter(Notes.isLoose).count
         default: return nil
@@ -150,10 +276,11 @@ struct NotesScreen: View {
         switch filter {
         case "sponsor": return "Nothing waiting for your sponsor. Tap + to put something on the list, or mark a note for them while you are reading."
         case "sponsee": return "Nothing waiting for your sponsee. Tap + to put something on the list, or mark a note for them while you are reading."
+        case "spouse": return "Nothing waiting for your spouse. Tap + to put something on the list, or mark a note for her while you are reading."
         case "meeting": return "Nothing waiting for a meeting. Tap + to put something on the list, or mark a note for one while you are reading."
-        case "own": return "Nothing here yet. Tap + and write what is on your mind — it does not have to come from a page."
+        case "own": return "Nothing here yet. Tap + and write what is on your mind \u{2014} it does not have to come from a page."
         case "steps": return "Nothing written against a step yet. Open a step and write under it."
-        default: return "No notes yet. While reading, select words on a page and choose Add note — or tap + above for something the book did not put there."
+        default: return "No notes yet. While reading, select words on a page and choose Add note \u{2014} or tap + above for something the book did not put there."
         }
     }
 }
@@ -207,11 +334,7 @@ struct NoteCard: View {
             HStack(spacing: 8) {
                 if !tag.isEmpty {
                     Button(done ? "Talked about" : "Mark as talked about", systemImage: done ? "checkmark.circle.fill" : "circle") {
-                        var n = note
-                        n.set("discussedAt", done ? nil : ISO.string())
-                        n.set("updatedAt", ISO.string())
-                        store.save(.notes, n)
-                        store.showToast(done ? "Back on the list" : "Ticked off", action: "")
+                        Notes.toggleTalked(note)
                     }
                     .tint(done ? .secondary : Notes.tagColor(tag))
                     .accessibilityIdentifier("note-done-\(note.id)")
@@ -220,6 +343,7 @@ struct NoteCard: View {
                     .accessibilityIdentifier("note-edit-\(note.id)")
             }
             .buttonStyle(.bordered).controlSize(.small).font(.caption)
+            .frame(minHeight: 44)
         }
         .padding(.vertical, 2)
         .overlay(alignment: .leading) {
@@ -276,12 +400,12 @@ struct NoteEditor: View {
                 }
                 if stepId == nil && traditionId == nil && note?.sOpt("stepId") == nil {
                     Section {
-                        HStack(spacing: 8) {
-                            ForEach([("sponsor", "My sponsor"), ("sponsee", "My sponsee"), ("meeting", "A meeting")], id: \.0) { key, label in
+                        PeopleFlow {
+                            ForEach([("sponsor", "My sponsor"), ("sponsee", "My sponsee"), ("spouse", "My spouse"), ("meeting", "A meeting")], id: \.0) { key, label in
                                 let on = tag == key
                                 Button { tag = on ? "" : key } label: {
                                     Text(label).font(.subheadline.weight(on ? .semibold : .regular))
-                                        .padding(.horizontal, 10).padding(.vertical, 6)
+                                        .padding(.horizontal, 12).frame(minHeight: 44)
                                         .foregroundStyle(on ? .white : Notes.tagColor(key))
                                         .background(on ? Notes.tagColor(key) : Notes.tagColor(key).opacity(0.12), in: Capsule())
                                 }

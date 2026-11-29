@@ -3,6 +3,7 @@ import SwiftUI
 /// "A meeting": what you wanted to say there, and the record that you went. The count is the point, and it is plain.
 struct MeetingScreen: View {
     @EnvironmentObject var store: Store
+    @EnvironmentObject var router: Router
     @State private var editingMeeting: Rec?
     @State private var addingMeeting = false
     @State private var editingNote: Rec?
@@ -18,17 +19,18 @@ struct MeetingScreen: View {
             let sub = People.meetingStateLine(meetings)
             if !sub.isEmpty { Text(sub).font(.subheadline).foregroundStyle(.secondary).accessibilityIdentifier("meeting-sub") }
             PeopleHeading(text: "To bring up", color: tint)
-            ForEach(waiting) { n in NoteCard(note: n) { editingNote = n } }
-            if waiting.isEmpty {
-                (Text("Nothing waiting. Mark any note ") + Text("for a meeting").bold() + Text(" and it turns up here."))
-                    .font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("meeting-raise-empty")
-            }
-            HStack(spacing: 10) {
-                Button("Write one down") { writing = true }.buttonStyle(.bordered).tint(tint).accessibilityIdentifier("meeting-write")
-                if !waiting.isEmpty {
-                    Button("Copy this list") { copyOut(Notes.talkList(waiting, tag: "meeting"), said: "List copied") }
-                        .buttonStyle(.bordered).tint(tint).accessibilityIdentifier("meeting-copy")
-                }
+            NotesWaitingList(tag: "meeting", waiting: waiting,
+                             empty: Text("Nothing waiting. Mark any note ") + Text("for a meeting").bold() + Text(" and it turns up here."),
+                             tint: tint, idPrefix: "meeting", edit: { editingNote = $0 }, write: { writing = true })
+            PeopleHeading(text: "Your groups", color: tint)
+            PeoplePanel {
+                Button { router.open(.groups) } label: {
+                    PeopleRow(symbol: "person.3", label: "Your groups", note: Groups.nextLine(store.rows(.groups)) ?? "Day, time and place of the ones you go to", color: tint)
+                }.buttonStyle(.plain).accessibilityIdentifier("meeting-groups")
+                Divider().padding(.leading, 50)
+                Button { router.open(.service) } label: {
+                    PeopleRow(symbol: "hands.sparkles", label: "Service", note: "Chair, coffee, keys \u{2014} what you have taken on, and when", color: tint)
+                }.buttonStyle(.plain).accessibilityIdentifier("meeting-service")
             }
             PeopleHeading(text: "Were you there?", color: tint)
             Button("I was at one") { addingMeeting = true }.buttonStyle(MainButtonStyle(color: tint)).accessibilityIdentifier("meeting-add")

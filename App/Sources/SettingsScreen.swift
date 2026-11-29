@@ -174,6 +174,7 @@ struct SettingsScreen: View {
                 .accessibilityIdentifier("set-\(nameKey)")
             TextField("Their number", text: store.textBinding(phoneKey)).keyboardType(.phonePad).textContentType(.telephoneNumber)
                 .accessibilityIdentifier("set-\(phoneKey)")
+            ContactFillButton(nameKey: nameKey, phoneKey: phoneKey)
         }
     }
 
