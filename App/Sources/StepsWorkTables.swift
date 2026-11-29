@@ -15,6 +15,7 @@ struct StepsInventory: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             ForEach(Array(work.sList("tables").enumerated()), id: \.offset) { _, table in tableView(table) }
+            StepsPrintButton(step: step)
         }
         .sheet(item: $sheet) { StepsRowSheet(config: $0) }
     }
@@ -294,13 +295,13 @@ struct StepsDaily: View {
             Text(StepsLogic.dailyLine(rows: rows.count, run: run)).font(.subheadline.weight(.medium)).foregroundStyle(Theme.steps)
                 .accessibilityIdentifier("steps-daily-line")
             // The last fourteen days. A day not written is left plain, never marked missed.
-            HStack(spacing: 4) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 44), spacing: 4), count: 7), spacing: 4) {
                 ForEach((0..<14).reversed(), id: \.self) { back in
                     let iso = Day.shift(today, by: -back)
                     let done = byDay[iso] != nil
                     Button { sheet = config(byDay[iso], day: iso) } label: {
                         Text(Day.date(iso).map { $0.formatted(.dateTime.weekday(.narrow)) } ?? "")
-                            .font(.caption2.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 30)
+                            .font(.caption2.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
                             .foregroundStyle(done ? .white : .secondary)
                             .background(done ? Theme.steps : Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 6))
                             .overlay(RoundedRectangle(cornerRadius: 6).stroke(iso == today ? Theme.steps : .clear, lineWidth: 2))
@@ -369,6 +370,8 @@ struct StepWorkSection: View {
             VStack(alignment: .leading, spacing: 8) {
                 StepsHeading(text: "The work of this step")
                 StepsHint(work.sText("intro"))
+                if step.sText("id") == "step10" { StepsReminderRow(reminderId: "rem.step10", title: "Remind me each evening") }
+                if step.sText("id") == "step11" { StepsStep11Cards() }
                 switch work.sText("kind") {
                 case "inventory-tables": StepsInventory(step: step, work: work)
                 case "amends-list": StepsAmendsList(step: step, work: work)

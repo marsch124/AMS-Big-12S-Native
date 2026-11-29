@@ -9,7 +9,7 @@ struct StepsQuestionsSection: View {
     @EnvironmentObject var store: Store
     @State private var noteSheet: NoteTarget?
     @State private var textSheet: StepsTextConfig?
-    @State private var earlierOpen: Set<String> = []
+    @State private var timeline: StepQuestion?
     @State private var showHidden = false
     @State private var deleting: StepQuestion?
 
@@ -55,6 +55,7 @@ struct StepsQuestionsSection: View {
             }
         }
         .sheet(item: $noteSheet) { t in StepsNoteSheet(kind: kind, owner: owner, existing: t.existing, question: t.question) }
+        .sheet(item: $timeline) { StepsTimelineSheet(kind: kind, owner: owner, question: $0) }
         .sheet(item: $textSheet) { StepsTextSheet(config: $0, color: color) }
         .confirmationDialog("Delete this question? Answers written against it are kept.", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
@@ -77,7 +78,6 @@ struct StepsQuestionsSection: View {
                 }
             }
             if let latest = answers.first { answerBlock(latest, earlier: false) }
-            if earlierOpen.contains(q.id) { ForEach(older) { answerBlock($0, earlier: true) } }
             StepsFlow {
                 StepsChip(label: answers.isEmpty ? "Answer" : "Answer again", on: answers.isEmpty, color: color) {
                     noteSheet = NoteTarget(question: q, existing: nil)
@@ -87,9 +87,7 @@ struct StepsQuestionsSection: View {
                         .accessibilityIdentifier("steps-edit-answer-\(q.id)")
                 }
                 if !older.isEmpty {
-                    StepsChip(label: earlierOpen.contains(q.id) ? "Hide earlier" : "\(older.count) earlier", on: earlierOpen.contains(q.id), color: color) {
-                        if earlierOpen.contains(q.id) { earlierOpen.remove(q.id) } else { earlierOpen.insert(q.id) }
-                    }.accessibilityIdentifier("steps-earlier-\(q.id)")
+                    StepsChip(label: "\(older.count) earlier", color: color, symbol: "clock") { timeline = q }.accessibilityIdentifier("steps-earlier-\(q.id)")
                 }
                 StepsChip(label: q.own ? "Delete" : "Put away", color: .secondary) {
                     if q.own { deleting = q } else {

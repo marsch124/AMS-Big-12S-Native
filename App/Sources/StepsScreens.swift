@@ -22,10 +22,10 @@ struct StepsScreen: View {
                     NavigationLink(value: Route.step(step.sText("id"))) {
                         HStack(alignment: .top, spacing: 10) {
                             Text("\(step.sInt("number"))").font(.subheadline.weight(.bold)).foregroundStyle(.white)
-                                .frame(width: 28, height: 28).background(Theme.steps.opacity(p.total > 0 ? 1 : 0.6), in: Circle())
+                                .frame(minWidth: 28, minHeight: 28).background(Theme.steps.opacity(p.total > 0 ? 1 : 0.6), in: Circle())
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(step.sText("shortTitle")).font(.body.weight(.semibold))
-                                Text(StepsLogic.firstWords(StepsLogic.wording(step), 12)).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                                Text(StepsLogic.firstWords(StepsLogic.wording(step), 12)).font(.footnote).foregroundStyle(.secondary)
                                 if p.total > 0 {
                                     Text(StepsLogic.progressLine(p)).font(.caption.weight(.medium)).foregroundStyle(Theme.steps)
                                 }
@@ -153,10 +153,10 @@ struct TraditionsScreen: View {
                     NavigationLink(value: Route.tradition(t.sText("id"))) {
                         HStack(alignment: .top, spacing: 10) {
                             Text("\(t.sInt("number"))").font(.subheadline.weight(.bold)).foregroundStyle(.white)
-                                .frame(width: 28, height: 28).background(Theme.traditions.opacity(p.total > 0 ? 1 : 0.6), in: Circle())
+                                .frame(minWidth: 28, minHeight: 28).background(Theme.traditions.opacity(p.total > 0 ? 1 : 0.6), in: Circle())
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(t.sText("topic")).font(.body.weight(.semibold))
-                                Text(StepsLogic.firstWords(t.sList("explanation").first?.string ?? "", 12)).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                                Text(StepsLogic.firstWords(t.sList("explanation").first?.string ?? "", 12)).font(.footnote).foregroundStyle(.secondary)
                                 if p.total > 0 { Text(StepsLogic.traditionProgressLine(p)).font(.caption.weight(.medium)).foregroundStyle(Theme.traditions) }
                             }
                             Spacer(minLength: 4)

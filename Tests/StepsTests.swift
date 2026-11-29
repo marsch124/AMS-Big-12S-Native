@@ -199,3 +199,38 @@ extension StepsLogic {
         store.setRowState(id, "step09", state)
     }
 }
+
+// MARK: 3.2 — PDF, step 11 passages, timeline
+
+@MainActor
+final class StepsExtrasTests: XCTestCase {
+    func testStepFourPDFTablesUseTheWorkDefinitionsColumnsAndRowValues() {
+        let store = Store(root: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        let step = Library.shared.step("step04")!
+        store.save(.inventory, Rec(["stepId": .str("step04"), "tableId": .str("resentments"),
+                                    "values": .obj(["who": .str("Ann"), "cause": .str(" Said no "), "part": .str("Selfish")])]))
+        let t = StepsPDF.tables(step: step, store: store)
+        XCTAssertEqual(t.map(\.title), ["Resentments", "Fears", "Conduct"])
+        XCTAssertEqual(t[0].columns, ["I'm resentful at", "The cause", "Affects my", "Where I was to blame"])
+        XCTAssertEqual(t[0].rows, [["Ann", "Said no", "", "Selfish"]])
+        XCTAssertEqual(t[1].columns.count, 2); XCTAssertTrue(t[1].rows.isEmpty)
+        XCTAssertEqual(t[2].columns.count, 4)
+        XCTAssertGreaterThan(StepsPDF.render(step: step, store: store, date: "29 Nov 2026").count, 500)
+    }
+
+    func testStepElevenPrayersResolveToTheBooksOwnParagraphs() {
+        let lib = Library.shared
+        XCTAssertTrue(lib.paragraph(StepsExtras.step11Morning)?.hasPrefix("On awakening") ?? false)
+        XCTAssertTrue(lib.paragraph(StepsExtras.step11Evening)?.hasPrefix("When we retire at night") ?? false)
+        XCTAssertNotNil(Reminders.daily.first { $0.id == "rem.step10" })
+        XCTAssertNotNil(Reminders.daily.first { $0.id == "rem.step11.morning" })
+        XCTAssertNotNil(Reminders.daily.first { $0.id == "rem.step11.evening" })
+    }
+
+    func testTimelineIsNewestFirstAndStableOnATie() {
+        func a(_ id: String, _ at: String) -> Rec { Rec(["id": .str(id), "createdAt": .str(at), "body": .str(id)]) }
+        let out = StepsExtras.timelineOrder([a("a", "2026-03-01T10:00:00.000Z"), a("c", "2026-03-03T10:00:00.000Z"),
+                                             a("b", "2026-03-02T10:00:00.000Z"), a("d", "2026-03-03T10:00:00.000Z")])
+        XCTAssertEqual(out.map(\.id), ["d", "c", "b", "a"])
+    }
+}

@@ -60,6 +60,7 @@ struct StepsChip: View {
             }
             .font(.subheadline.weight(on ? .semibold : .regular))
             .padding(.horizontal, 11).padding(.vertical, 6)
+            .frame(minHeight: 44).contentShape(Capsule())
             .foregroundStyle(on ? Color.white : color)
             .background(on ? color : color.opacity(0.12), in: Capsule())
         }
