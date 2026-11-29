@@ -108,8 +108,10 @@ struct GuideScreen: View {
         ]),
         Part(id: "settings", title: "Settings & your data", color: Theme.settings, lines: [
             "Put in your people’s names and numbers, your first day, your rules and your own list of what helps.",
-            "Your data lives in your iCloud Drive and is shared between your iPhone and iPad.",
+            "Your data lives in a folder you choose in iCloud Drive, shared between your iPhone and iPad.",
+            "You choose the folder once on each device, in Settings under Where your data lives.",
             "Bring in a backup from the web app, or Create backup to keep a file of your own.",
+            "Backups and the daily safety copies go in the BU folder inside your folder.",
             "A safety copy is made each day; the last 30 are kept, and you can put one back.",
         ]),
     ]

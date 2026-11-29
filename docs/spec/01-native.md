@@ -1,6 +1,6 @@
-# AMS Big 12S native 3.0 — written specification
+# AMS Big 12S native 3.1 — written specification
 
-Native SwiftUI rebuild of the web app (v2.43). iPhone and iPad, iOS 18+, bundle `io.github.marsch124.amsbig12s`, version 3.0 (build 1 at first). Tone, in everything: a recovery app. Nothing scolds, nothing congratulates, no streaks or scores. The app sends nothing by itself.
+Native SwiftUI rebuild of the web app (v2.43). iPhone and iPad, iOS 18+, bundle `io.github.marsch124.amsbig12s`, version 3.1 (build 2; 3.0 was build 1). Tone, in everything: a recovery app. Nothing scolds, nothing congratulates, no streaks or scores. The app sends nothing by itself.
 
 Parts specified elsewhere (read them with this file):
 - `docs/spec/lane-steps.md` — the Steps list, the step page, questions, the ten kinds of step work, the Traditions list and page, the Traditions log, copying a step out.
@@ -10,10 +10,19 @@ Parts specified elsewhere (read them with this file):
 
 | What | Where |
 |---|---|
-| Your data | one file `big12s.json` in the app's iCloud container (`iCloud.io.github.marsch124.amsbig12s`), folder `Documents` (visible in iCloud Drive). Without iCloud: Application Support/AMSBig12S, and Settings says "This device". |
-| Safety copies | `Safety copies/` next to it |
+| Your data | one file `<folder>/big12s.json` in a folder the user chooses in iCloud Drive (Martin's: Documents › 03 Home › 02 IT › 01 SW › AMS S12). |
+| Backups and safety copies | `<folder>/BU/` (subfolder of the chosen folder): the daily safety copies and the files made by Create backup (`ams-big-12s-backup-<yyyy-MM-dd>.json`). |
+| Before a folder is chosen | the hidden container `iCloud.io.github.marsch124.amsbig12s/Documents` (iCloud Drive, app's own space). Without iCloud: Application Support/AMSBig12S, and Settings says "This device". |
 | The book, steps, Traditions, daily passages | read-only JSON in the app: `book.json`, `steps.json`, `traditions.json`, `daily.json` (Resources/Data) |
 | Code | GitHub, `marsch124/AMS-Big-12S-Native`. Never real data in the repository. |
+
+### 1.1 Choosing the data folder (3.1)
+- Apple only lets an app into a folder the user picked in Files, so the app asks once per device (iPhone, then iPad): a card on Today, "Choose where your data lives", opens the Files picker; the user picks the folder (AMS S12).
+- The security-scoped bookmark of the chosen folder is kept per device in UserDefaults, key `dataFolderBookmark`. It is not part of the data file and does not sync.
+- Until a folder is chosen the app works in the hidden container place above. On choosing, everything already written there is merged (row by row, section 2.2) into `<folder>/big12s.json`; nothing is lost.
+- Settings › "Where your data lives" shows the folder and has "Choose another folder". Switching folders merges the old place into the new one; the old place is left untouched (nothing deleted).
+- Create backup saves straight into `<folder>/BU/` and tells the user so. "Bring in a backup from the web app" is unchanged: one-time, by hand (web app Settings › Create backup, then pick that file here); it is not automatic because the web app's data sits inside Safari.
+- App icon (3.1): the web app's book again, cream book with a dark bookmark on brown, with "S12" on the cover.
 
 No account, no server. Entitlements: iCloud Documents (container and ubiquity identifiers above).
 

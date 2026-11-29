@@ -10,6 +10,18 @@ struct WhatsNewScreen: View {
     }
 
     private static let current: [(String, [String])] = [
+        ("3.1 — 29 November 2026", [
+            "Your data now lives in a folder you choose in iCloud Drive, in a file called big12s.json.",
+            "Backups and the daily safety copies go in a subfolder of that folder called BU.",
+            "On each device, first your iPhone and then your iPad, the app asks once with a card on Today called Choose where your data lives.",
+            "You pick the folder in Files, because Apple only lets an app into a folder you picked yourself.",
+            "Until you pick it, the app keeps working in its own hidden iCloud space.",
+            "When you pick the folder, everything already written in the hidden space is brought into it, merged, and nothing is lost.",
+            "Settings has a new part called Where your data lives, which shows the folder and has Choose another folder.",
+            "Create backup now saves straight into BU as ams-big-12s-backup and the date, and tells you so.",
+            "Bring in a backup from the web app is unchanged: in the web app choose Settings, then Create backup, and pick that file here, because it is not automatic.",
+            "The app icon is the web app’s book again, a cream book with a dark bookmark on brown, now with S12 on the cover.",
+        ]),
         ("A new app", [
             "Big 12S is now a real app on your iPhone and iPad, not a web page. It opens at once, works without a connection, and never loses its place because a browser cleared something.",
             "Your notes, bookmarks, step work, cravings, meetings, check-ins and messages are kept in your own iCloud Drive, in one file called big12s.json. iPhone and iPad share it, so what you write on one is on the other.",

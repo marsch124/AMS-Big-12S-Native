@@ -59,6 +59,13 @@ struct SettingsScreen: View {
             } footer: { Text("Yours, on the craving screen under Something else that works. One to a line.") }
 
             Section {
+                Text(store.placeName).font(.subheadline).accessibilityIdentifier("data-place")
+                FolderChooser(label: store.chosenFolder == nil ? "Choose where your data lives" : "Choose another folder")
+            } header: { Text("Where your data lives") } footer: {
+                Text("Your data file sits in this folder; backups and the daily safety copies go in its BU folder. Each device asks once, because Apple lets an app into a folder only after you picked it.")
+            }
+
+            Section {
                 LabeledContent("Kept in", value: store.syncPlace)
                 LabeledContent("iCloud", value: store.cloudState)
                 Button(store.syncing ? "Syncing…" : "Sync now") { store.syncNow() }.disabled(store.syncing)
@@ -69,7 +76,10 @@ struct SettingsScreen: View {
             Section {
                 Button { importing = true } label: { Label("Bring in a backup from the web app", systemImage: "square.and.arrow.down") }
                     .accessibilityIdentifier("import-backup")
-                Button { exportDoc = BackupDoc(data: store.exportBackup()) } label: { Label("Create backup", systemImage: "square.and.arrow.up") }
+                Button {
+                    if let name = store.saveBackupToFolder() { importResult = "Backup saved in BU: \(name)"; store.showToast("Backup saved in BU", action: "") }
+                    else { exportDoc = BackupDoc(data: store.exportBackup()) }
+                } label: { Label("Create backup", systemImage: "square.and.arrow.up") }
                     .accessibilityIdentifier("export-backup")
                 if let importResult { Text(importResult).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("import-result") }
             } header: { Text("Backup and restore") } footer: {
@@ -199,4 +209,24 @@ struct BackupDoc: FileDocument {
     init(data: Data) { self.data = data }
     init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }
     func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+}
+
+/// Picks the folder the data lives in (Files › iCloud Drive › … › AMS S12).
+struct FolderChooser: View {
+    let label: String
+    @EnvironmentObject var store: Store
+    @State private var picking = false
+    @State private var problem: String?
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button { picking = true } label: { Label(label, systemImage: "folder") }
+                .accessibilityIdentifier("choose-folder")
+            if let problem { Text(problem).font(.footnote).foregroundStyle(.red) }
+        }
+        .fileImporter(isPresented: $picking, allowedContentTypes: [.folder]) { result in
+            guard case .success(let url) = result else { return }
+            problem = store.chooseFolder(url)
+            if problem == nil { store.showToast("Your data now lives in \(url.lastPathComponent)", action: "") }
+        }
+    }
 }

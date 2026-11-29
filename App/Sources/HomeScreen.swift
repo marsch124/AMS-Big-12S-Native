@@ -25,6 +25,15 @@ struct HomeScreen: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("home-craving")
 
+                if store.needsFolder {
+                    Card(edge: Theme.settings) {
+                        Text("Choose where your data lives").font(.subheadline.weight(.semibold))
+                        Text("Pick your AMS S12 folder in iCloud Drive once on this device. Until then your notes are kept safe in the app's own iCloud space and are brought over when you pick it.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        FolderChooser(label: "Choose folder")
+                    }
+                    .accessibilityIdentifier("home-choose-folder")
+                }
                 continueCard
                 passageCard
 

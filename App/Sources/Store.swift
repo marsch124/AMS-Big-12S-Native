@@ -21,9 +21,14 @@ final class Store: ObservableObject {
 
     var needsUpdate: Bool { data.format > BigData.currentFormat }
     let isTestRun: Bool
-    let home: URL
-    private let dataURL: URL
-    let copiesURL: URL
+    private(set) var home: URL
+    private var dataURL: URL
+    private(set) var copiesURL: URL
+    /// The folder Martin chose in iCloud Drive (this device's own choice, kept as a bookmark), or nil = the app's hidden iCloud space.
+    @Published private(set) var chosenFolder: URL?
+    static let bookmarkKey = "dataFolderBookmark"
+    /// No folder chosen on this device yet: Today asks for one.
+    var needsFolder: Bool { !isTestRun && chosenFolder == nil }
     private let coordinator = NSFileCoordinator()
     private var saveWork: Task<Void, Never>?
     private var toastWork: Task<Void, Never>?
@@ -36,12 +41,14 @@ final class Store: ObservableObject {
     init(root: URL? = nil) {
         let args = ProcessInfo.processInfo.arguments
         isTestRun = args.contains("-uiTesting") || ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
-        home = root ?? Store.defaultRoot(freshForTests: isTestRun)
+        let chosen = (root == nil && !isTestRun) ? Store.resolveChosenFolder() : nil
+        home = chosen ?? root ?? Store.defaultRoot(freshForTests: isTestRun)
         let fm = FileManager.default
         try? fm.createDirectory(at: home, withIntermediateDirectories: true)
         dataURL = home.appendingPathComponent(Store.fileName)
-        copiesURL = home.appendingPathComponent("Safety copies")
+        copiesURL = home.appendingPathComponent(chosen == nil ? "Safety copies" : "BU")
         try? fm.createDirectory(at: copiesURL, withIntermediateDirectories: true)
+        chosenFolder = chosen
         load()
         if isTestRun {
             if args.contains("-sample") { data = SampleData.make() }
@@ -67,6 +74,58 @@ final class Store: ObservableObject {
             return docs
         }
         return fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("AMSBig12S")
+    }
+
+    // MARK: Where the data lives
+
+    /// The folder chosen on this device, opened again from its bookmark (Apple lets an app into a folder only after you picked it).
+    private static func resolveChosenFolder() -> URL? {
+        guard let mark = UserDefaults.standard.data(forKey: bookmarkKey) else { return nil }
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: mark, options: [], relativeTo: nil, bookmarkDataIsStale: &stale) else { return nil }
+        _ = url.startAccessingSecurityScopedResource()
+        if stale, let fresh = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) {
+            UserDefaults.standard.set(fresh, forKey: bookmarkKey)
+        }
+        return url
+    }
+
+    /// Use this folder from now on: the data file goes in it, backups and safety copies in its BU folder.
+    /// What this device already holds is merged into what the folder holds — nothing is lost; the old place is left as it was.
+    @discardableResult
+    func chooseFolder(_ url: URL) -> String? {
+        _ = url.startAccessingSecurityScopedResource()
+        do {
+            let mark = try url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+            UserDefaults.standard.set(mark, forKey: Store.bookmarkKey)
+        } catch { return "That folder cannot be kept: \(error.localizedDescription)" }
+        saveWork?.cancel()
+        writeCopy(named: "Before moving")
+        if let old = chosenFolder, old != url { old.stopAccessingSecurityScopedResource() }
+        home = url
+        dataURL = url.appendingPathComponent(Store.fileName)
+        copiesURL = url.appendingPathComponent("BU")
+        try? FileManager.default.createDirectory(at: copiesURL, withIntermediateDirectories: true)
+        chosenFolder = url
+        watcher = FileWatcher(url: dataURL) { [weak self] in Task { @MainActor in self?.load() } }
+        load()          // merges the folder's file into what is here
+        saveNow()       // and writes the joined whole into the folder
+        return nil
+    }
+
+    /// "iCloud Drive › Documents › 03 Home › … › AMS S12"
+    var placeName: String {
+        guard let f = chosenFolder else { return isTestRun ? "Test run" : "The app's own iCloud space (hidden)" }
+        let path = f.path
+        if let r = path.range(of: "com~apple~CloudDocs/") { return "iCloud Drive › " + path[r.upperBound...].split(separator: "/").joined(separator: " › ") }
+        return f.lastPathComponent
+    }
+
+    /// Create backup: the web app's shape, written straight into BU when a folder is chosen.
+    func saveBackupToFolder() -> String? {
+        guard chosenFolder != nil else { return nil }
+        let url = copiesURL.appendingPathComponent("ams-big-12s-backup-" + Store.stamp().replacingOccurrences(of: " ", with: "-") + ".json")
+        do { try exportBackup().write(to: url, options: .atomic); return url.lastPathComponent } catch { return nil }
     }
 
     // MARK: Load & save
@@ -218,7 +277,7 @@ final class Store: ObservableObject {
 
     func refreshCopies() {
         let all = (try? FileManager.default.contentsOfDirectory(at: copiesURL, includingPropertiesForKeys: nil)) ?? []
-        safetyCopies = all.filter { $0.pathExtension == "json" }.sorted { $0.lastPathComponent > $1.lastPathComponent }
+        safetyCopies = all.filter { $0.pathExtension == "json" && !$0.lastPathComponent.hasPrefix("ams-big-12s-backup") }.sorted { $0.lastPathComponent > $1.lastPathComponent }
     }
 
     func peek(_ url: URL) -> BigData? {

@@ -43,3 +43,19 @@ final class ModelTests: XCTestCase {
         XCTAssertNil(lib.resolve(BookRef(sectionId: "ch05", anchor: "words that are not in the book at all")))
     }
 }
+
+final class FolderTests: XCTestCase {
+    @MainActor func testChoosingAFolderBringsEverythingAlongAndCopiesGoInBU() throws {
+        let tmp = FileManager.default.temporaryDirectory
+        let store = Store(root: tmp.appendingPathComponent(UUID().uuidString))
+        store.save(.notes, Rec(["body": .str("kept")]))
+        let folder = tmp.appendingPathComponent("AMS S12 \(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        XCTAssertNil(store.chooseFolder(folder))
+        defer { UserDefaults.standard.removeObject(forKey: Store.bookmarkKey) }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent("big12s.json").path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: folder.appendingPathComponent("BU").path))
+        XCTAssertEqual(store.rows(.notes).count, 1)
+        XCTAssertNotNil(store.saveBackupToFolder())
+    }
+}
