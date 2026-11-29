@@ -1,0 +1,92 @@
+# XcodeGen spec — run `xcodegen generate`, then open AMSBig12S.xcodeproj (the .xcodeproj is NOT in git).
+# Native rebuild of the AMS Big 12S web app (v2.43): iPhone + iPad, data in iCloud Drive.
+name: AMSBig12S
+options:
+  bundleIdPrefix: io.github.marsch124
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: D24ENP83QQ
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  AMSBig12S:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+    entitlements:
+      path: App/Config/AMSBig12S.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers: [iCloud.io.github.marsch124.amsbig12s]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.io.github.marsch124.amsbig12s]
+        com.apple.developer.icloud-services: [CloudDocuments]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amsbig12s
+        PRODUCT_NAME: AMSBig12S
+        # iPhone AND iPad. iPad means all four orientations (upload error 90474).
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_FILE: App/Config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: App/Config/Info.plist
+      properties:
+        CFBundleDisplayName: Big 12S
+        CFBundleName: AMS Big 12S
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconName: AppIcon
+        LSApplicationCategoryType: public.app-category.books
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationQueriesSchemes: [tel, sms]
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSUbiquitousContainers:
+          iCloud.io.github.marsch124.amsbig12s:
+            NSUbiquitousContainerIsDocumentScopePublic: false
+            NSUbiquitousContainerName: Big 12S
+            NSUbiquitousContainerSupportedFolderLevels: Any
+  AMSBig12STests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: AMSBig12S
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amsbig12s.tests
+  AMSBig12SUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: AMSBig12S
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amsbig12s.uitests
+        TEST_TARGET_NAME: AMSBig12S
+schemes:
+  AMSBig12S:
+    build:
+      targets:
+        AMSBig12S: all
+    test:
+      targets:
+        - AMSBig12STests
+        - AMSBig12SUITests

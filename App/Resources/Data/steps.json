@@ -1,0 +1,1538 @@
+{
+ "schema": 1,
+ "title": "The Twelve Steps",
+ "edition": "First Edition (1939)",
+ "wordingNote": "The steps are quoted from the 1939 first edition. The wording differs in places from later editions — step twelve here reads 'spiritual experience' where later editions read 'spiritual awakening'.",
+ "authorNote": "Explanations and questions are written for this app. They are not official A.A. material, not from the 1952 book Twelve Steps and Twelve Traditions, and are meant to be edited. Only the quoted step text and the linked passages come from the book.",
+ "builtAt": "2026-08-27T05:29:43.638Z",
+ "steps": [
+  {
+   "id": "step01",
+   "number": 1,
+   "shortTitle": "Powerless",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "1.We admitted we were powerless",
+    "paraIndex": 6
+   },
+   "explanation": [
+    "Step one asks for two admissions, not one, and they are about different things. Powerless over alcohol is about what happens once you start drinking. That our lives had become unmanageable is about how things were going the rest of the time — whether or not there was a drink in your hand.",
+    "The book is blunt about the first. It says the delusion that we are like other people has to be smashed. Not managed, not worked around. Smashed. The chapter that carries most of this argument is More About Alcoholism, and it is worth reading before you write anything here.",
+    "Nothing in this step asks you to feel differently, or to have hope yet — hope is step two's business. The word the book uses is concede: to fully concede to your innermost self. That is a quieter thing than surrender, and a harder one to fake.",
+    "People come back to step one for years, usually to the second half of it. The first half tends to settle. The unmanageable part keeps finding new evidence."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "1.We admitted we were powerless",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 6
+    },
+    {
+     "sectionId": "ch03",
+     "anchor": "We learned that we had to fully concede",
+     "label": "\"This is the first step in recovery\"",
+     "why": "The book naming step one directly, and saying what has to be given up to take it.",
+     "paraIndex": 1
+    },
+    {
+     "sectionId": "ch03",
+     "anchor": "Most of us have been unwilling to admit",
+     "label": "Why it is hard to admit",
+     "why": "On the countless vain attempts to prove we could drink like other people.",
+     "paraIndex": 0
+    },
+    {
+     "sectionId": "ch03",
+     "anchor": "We are like men who have lost their legs",
+     "label": "Men who have lost their legs",
+     "why": "The book's plainest statement that this does not get repaired, only arrested.",
+     "paraIndex": 3
+    },
+    {
+     "sectionId": "doctors-op",
+     "anchor": "We believe, and so suggested a few years ago",
+     "label": "The allergy, in the doctor's words",
+     "why": "Dr. Silkworth on why the first drink is the one that matters.",
+     "paraIndex": 21
+    },
+    {
+     "sectionId": "doctors-op",
+     "anchor": "All these, and many others, have one symptom in common",
+     "label": "The one symptom in common",
+     "why": "The phenomenon of craving, described as what sets this class apart.",
+     "paraIndex": 33
+    },
+    {
+     "sectionId": "ch01",
+     "anchor": "The remorse, horror and hopelessness of the next morning",
+     "label": "What unmanageable looked like for Bill",
+     "why": "If the second half of the step feels abstract, this is it made concrete.",
+     "paraIndex": 25
+    }
+   ],
+   "questions": [
+    {
+     "id": "s1-q1",
+     "text": "What happens to you once you take the first drink? Not what you intend to happen — what actually happens, going on the evidence."
+    },
+    {
+     "id": "s1-q2",
+     "text": "List the ways you have tried to control it: rules, switches, breaks, geography. What did each one prove?"
+    },
+    {
+     "id": "s1-q3",
+     "text": "The book says the delusion that we are like other people has to be smashed. Where do you still quietly believe you are like other people?"
+    },
+    {
+     "id": "s1-q4",
+     "text": "Set drinking aside entirely. Where was your life unmanageable — money, work, health, promises, the people who live with you?"
+    },
+    {
+     "id": "s1-q5",
+     "text": "Who has been carrying something for you that you should have been carrying yourself?"
+    },
+    {
+     "id": "s1-q6",
+     "text": "What is the thing you would least like written down here? What makes it hard to write?"
+    },
+    {
+     "id": "s1-q7",
+     "text": "The word the book uses is concede, not admit. Is there a difference for you, and which one have you actually done?"
+    },
+    {
+     "id": "s1-q8",
+     "text": "If you are coming back to this step rather than taking it for the first time, what has changed since last time — and what has not?"
+    }
+   ],
+   "work": {
+    "kind": "two-lists",
+    "count": {
+     "one": "item",
+     "many": "items"
+    },
+    "intro": "Evidence, not conclusions. Add to these over time rather than filling them in once — the second half in particular tends to keep producing examples.",
+    "lists": [
+     {
+      "id": "powerless",
+      "title": "Powerless over alcohol",
+      "prompt": "Times the drinking went somewhere you did not choose."
+     },
+     {
+      "id": "unmanageable",
+      "title": "Life unmanageable",
+      "prompt": "Things that were coming apart whether or not you were drinking."
+     }
+    ]
+   }
+  },
+  {
+   "id": "step02",
+   "number": 2,
+   "shortTitle": "Came to believe",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "2.Came to believe",
+    "paraIndex": 7
+   },
+   "explanation": [
+    "Two words carry this one: came, and believe. Came, because it is arrived at rather than possessed — usually slowly, and usually after step one has left you without anywhere else to put the weight.",
+    "The book is unusually accommodating here, and people are often surprised by that. It says your own conception, however inadequate, is enough to start with, and then reduces the whole step to a single question: do you now believe, or are you even willing to believe. Willing counts. That is deliberate.",
+    "Restore us to sanity is the harder half, because of what it implies. The book means something specific and narrow by it — the moment of picking up the first drink again with every reason not to, and no memory of why not. Chapter three calls that plain insanity and means it plainly.",
+    "Nothing here asks you to settle what you believe, or to believe anything in particular. It asks you to stop insisting you already know."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "2.Came to believe",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 7
+    },
+    {
+     "sectionId": "ch04",
+     "anchor": "Lack of power, that was our dilemma",
+     "label": "\"Lack of power, that was our dilemma\"",
+     "why": "Why there is a second step at all, in three sentences.",
+     "paraIndex": 4
+    },
+    {
+     "sectionId": "ch04",
+     "anchor": "We needed to ask ourselves but one short question",
+     "label": "The one short question",
+     "why": "The whole step reduced to a sentence — and willing to believe is allowed to count.",
+     "paraIndex": 10
+    },
+    {
+     "sectionId": "ch04",
+     "anchor": "Much to our relief, we discovered we did not need",
+     "label": "Your own conception is enough",
+     "why": "The book declining to tell you what to believe.",
+     "paraIndex": 8
+    },
+    {
+     "sectionId": "ch04",
+     "anchor": "We know how he feels. We have shared his honest doubt",
+     "label": "For anyone who bristles at this chapter",
+     "why": "Written by people who were violently anti-religious themselves.",
+     "paraIndex": 6
+    },
+    {
+     "sectionId": "ch03",
+     "anchor": "Whatever the precise definition of the word may be",
+     "label": "What \"restore us to sanity\" points at",
+     "why": "The narrow, specific thing the book calls insanity.",
+     "paraIndex": 21
+    }
+   ],
+   "questions": [
+    {
+     "id": "s2-q1",
+     "text": "What did you actually believe before any of this? Not what you were taught, and not what you would say out loud — what you actually believed."
+    },
+    {
+     "id": "s2-q2",
+     "text": "\"Do I now believe, or am I even willing to believe.\" Where are you in that sentence today?"
+    },
+    {
+     "id": "s2-q3",
+     "text": "What are you unwilling to believe, and what would it cost you to turn out to be wrong about it?"
+    },
+    {
+     "id": "s2-q4",
+     "text": "The book says your own conception, however inadequate, is enough. What is yours today, in your own words rather than borrowed ones?"
+    },
+    {
+     "id": "s2-q5",
+     "text": "What has kept you sober so far that was not your own will — people, a room, a phone call, luck? Whatever you want to call it, name it."
+    },
+    {
+     "id": "s2-q6",
+     "text": "Chapter three calls picking up the first drink again plain insanity. Where does that describe you, and where do you still argue with it?"
+    },
+    {
+     "id": "s2-q7",
+     "text": "If you are stuck on the word God, what exactly is the objection — the word, the idea behind it, or the people you associate with it?"
+    },
+    {
+     "id": "s2-q8",
+     "text": "What would have to happen for you to say you had come to believe? Would you notice if it already had?"
+    }
+   ],
+   "work": {
+    "kind": "two-lists",
+    "count": {
+     "one": "item",
+     "many": "items"
+    },
+    "intro": "Step two is a record of changing your mind, so it is worth dating. What sits on the left today may move across later, and the point is to be able to see that it did.",
+    "lists": [
+     {
+      "id": "cannot",
+      "title": "What I cannot accept yet",
+      "prompt": "Said plainly, without softening it for anyone."
+     },
+     {
+      "id": "shifted",
+      "title": "What has shifted",
+      "prompt": "Things you once could not accept and now can, and roughly when."
+     }
+    ]
+   }
+  },
+  {
+   "id": "step03",
+   "number": 3,
+   "shortTitle": "Turned it over",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "3.Made a decision",
+    "paraIndex": 8
+   },
+   "explanation": [
+    "Step three is a decision, not an achievement. The wording is careful about this: made a decision to turn our will and our lives over. The turning over is what the remaining nine steps are for. This is the decision to start.",
+    "The argument the book makes is about self-will, and it is not flattering. It describes a man trying to run the whole show — arranging the lights, the scenery and everyone else's part — convinced that things would go well if the rest of the cast would only do as he wished. It is meant to be recognisable, and for most people it is.",
+    "Then it puts the turn in eleven words: first of all, we had to quit playing God. It didn't work.",
+    "There is a prayer in the text, and many people say it with someone else in the room. It is also a decision people take more than once — after a bad week, or years later on a different question entirely — which is why this page keeps a date each time rather than one date forever."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "3.Made a decision",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 8
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Being convinced, we were at step three",
+     "label": "\"Just what do we mean by that?\"",
+     "why": "The book asking the question you are about to ask, and then answering it.",
+     "paraIndex": 23
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "The first requirement was that we be convinced",
+     "label": "The actor who wants to run the whole show",
+     "why": "The case against self-will, and the passage most people remember from this chapter.",
+     "paraIndex": 24
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "This is the how and why of it",
+     "label": "\"We had to quit playing God. It didn't work.\"",
+     "why": "The turn itself, in one line.",
+     "paraIndex": 29
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "We were now at step three",
+     "label": "The words many have used",
+     "why": "The prayer as the 1939 edition prints it.",
+     "paraIndex": 31
+    }
+   ],
+   "questions": [
+    {
+     "id": "s3-q1",
+     "text": "What are you actually deciding? Put it in your own words, without any of the borrowed language."
+    },
+    {
+     "id": "s3-q2",
+     "text": "Where in the last month were you arranging the lights and the scenery — running a show that was not yours to run?"
+    },
+    {
+     "id": "s3-q3",
+     "text": "Whose life have you been managing besides your own, and how well has that gone for them?"
+    },
+    {
+     "id": "s3-q4",
+     "text": "\"Any life run on self-will could hardly be a success.\" Where has your self-will actually worked? Be fair to it before you hand it over."
+    },
+    {
+     "id": "s3-q5",
+     "text": "What are you afraid of losing if you turn this over?"
+    },
+    {
+     "id": "s3-q6",
+     "text": "What is the part you are quietly keeping back? There usually is one."
+    },
+    {
+     "id": "s3-q7",
+     "text": "If you have taken this step before: what did the decision change, and what did it not touch at all?"
+    },
+    {
+     "id": "s3-q8",
+     "text": "Who did you take this step with, or who would you want beside you when you do?"
+    }
+   ],
+   "work": {
+    "kind": "prayer",
+    "count": {
+     "one": "time taken",
+     "many": "times taken"
+    },
+    "intro": "A decision taken more than once. Each time is kept with its date rather than replacing the last.",
+    "prayerRef": {
+     "sectionId": "ch05",
+     "anchor": "We were now at step three",
+     "paraIndex": 31
+    },
+    "promptLabel": "Taken today"
+   }
+  },
+  {
+   "id": "step04",
+   "number": 4,
+   "shortTitle": "Inventory",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "4.Made a searching",
+    "paraIndex": 9
+   },
+   "explanation": [
+    "Step four is written down. That is not a stylistic preference — the book says it four separate times: we set them on paper, we placed them before us in black and white, we put them on paper, we got this all down on paper and looked at it. Something you have only turned over in your head is not an inventory. The image the book reaches for is a shop taking stock, a fact-finding and a fact-facing process, and it is honest about the object of the exercise: to find the damaged goods and get rid of them promptly and without regret.",
+    "Resentment comes first, and the book does not treat it as a matter of manners. It calls resentment the number one offender, says it destroys more alcoholics than anything else, and then goes considerably further than most people expect — we found that it is fatal. Not unhelpful. Fatal. The argument is that staying angry shuts you off from the one thing keeping you sober, and the drinking then takes care of the rest.",
+    "Then it turns the list round, and this is what makes it a moral inventory instead of a list of grievances. Putting out of our minds the wrongs others had done, we resolutely looked for our own mistakes. Where had we been selfish, dishonest, self-seeking and frightened? Keep the book's own line to hand for when this gets uncomfortable: the inventory was ours, not the other man's.",
+    "Two more passes follow by the same method. Fear gets a page of its own, even where no resentment attaches to it — an evil and corroding thread, the book calls it, with the fabric of our existence shot through. Then conduct, sex included and not only sex, tested by one question rather than anyone's rules: where were we at fault, and what should we have done instead. This is the step people stall on longest. It asks for thoroughness. It does not ask you to be finished by Sunday."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "4.Made a searching",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 9
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Therefore, we started upon a personal inventory",
+     "label": "The business that goes broke",
+     "why": "Step four named directly, and the stock-taking image the whole thing rests on.",
+     "paraIndex": 34
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Resentment is the \"number one\" offender",
+     "label": "The number one offender",
+     "why": "Why resentment is taken first, and the columns the grudge list is built from.",
+     "paraIndex": 36
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "It is plain that a life which includes deep resentment",
+     "label": "\"We found that it is fatal\"",
+     "why": "The book's case that for an alcoholic this is survival, not self-improvement.",
+     "paraIndex": 62
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Referring to our list again",
+     "label": "\"The inventory was ours, not the other man's\"",
+     "why": "The turn from what was done to you to what you did. The heart of the step.",
+     "paraIndex": 67
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Notice that the word fear is bracketed",
+     "label": "Fear, the corroding thread",
+     "why": "Why fear is worth a separate pass even where nobody wronged you.",
+     "paraIndex": 68
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "We reviewed our own conduct over the years past",
+     "label": "The questions for the third pass",
+     "why": "Whom had we hurt, where were we at fault, what should we have done instead.",
+     "paraIndex": 73
+    }
+   ],
+   "questions": [
+    {
+     "id": "s4-q1",
+     "text": "What are you afraid this will turn up? Begin there — it is usually the reason the step exists."
+    },
+    {
+     "id": "s4-q2",
+     "text": "The book asks for searching and fearless. Which of those two is harder for you, and where is it going to show?"
+    },
+    {
+     "id": "s4-q3",
+     "text": "Who would you most like to leave off the list, and what reason are you giving yourself?"
+    },
+    {
+     "id": "s4-q4",
+     "text": "When you think about a resentment, whose conduct do you find yourself explaining first — theirs, or your own?"
+    },
+    {
+     "id": "s4-q5",
+     "text": "Take one where you were genuinely, unarguably wronged. What was your part anyway?"
+    },
+    {
+     "id": "s4-q6",
+     "text": "Where has fear been running something you have been calling by a better name — caution, standards, principle, loyalty?"
+    },
+    {
+     "id": "s4-q7",
+     "text": "Whom have you hurt and never accounted for, because nobody ever made you?"
+    },
+    {
+     "id": "s4-q8",
+     "text": "What would make you stop halfway through this? Name it now, so you recognise it when it arrives."
+    }
+   ],
+   "work": {
+    "kind": "inventory-tables",
+    "count": {
+     "one": "entry",
+     "many": "entries"
+    },
+    "intro": "Three passes, in the order the book takes them. Do them one at a time. None of them is finished on the day you start, and the first is much the longest.",
+    "tables": [
+     {
+      "id": "resentments",
+      "title": "Resentments",
+      "prompt": "People, institutions or principles you are angry at. The last column is the one doing the work.",
+      "columns": [
+       {
+        "id": "who",
+        "label": "I'm resentful at"
+       },
+       {
+        "id": "cause",
+        "label": "The cause"
+       },
+       {
+        "id": "affects",
+        "label": "Affects my",
+        "hint": "Self-esteem, security, ambitions, personal or sex relations."
+       },
+       {
+        "id": "part",
+        "label": "Where I was to blame",
+        "hint": "Selfish, dishonest, self-seeking, frightened."
+       }
+      ]
+     },
+     {
+      "id": "fears",
+      "title": "Fears",
+      "prompt": "On paper even where no resentment attaches to them.",
+      "columns": [
+       {
+        "id": "fear",
+        "label": "What I am afraid of"
+       },
+       {
+        "id": "why",
+        "label": "Why I have it"
+       }
+      ]
+     },
+     {
+      "id": "conduct",
+      "title": "Conduct",
+      "prompt": "Where you were selfish, dishonest or inconsiderate. Sex included, and not only sex.",
+      "columns": [
+       {
+        "id": "what",
+        "label": "What I did"
+       },
+       {
+        "id": "whom",
+        "label": "Whom it hurt"
+       },
+       {
+        "id": "fault",
+        "label": "Where I was at fault"
+       },
+       {
+        "id": "instead",
+        "label": "What I should have done instead"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "step05",
+   "number": 5,
+   "shortTitle": "Told someone",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "5.Admitted to God",
+    "paraIndex": 10
+   },
+   "explanation": [
+    "Step five is step four said out loud to somebody. Three hearers are named — God, yourself, and one other human being — and it is the third that people balk at. Worth knowing as you read: the step as printed says the exact nature of our wrongs, while the chapter that takes it up again says defects. It is one of the places where the 1939 text does not quite agree with itself. The work is the same either way.",
+    "The book puts its reason first and does not dress it up: if we skip this vital step, we may not overcome drinking. Then it says what it has watched happen. People took inventory all right, and hung on to some of the worst items in stock — and almost invariably got drunk, and wondered why, having done everything else. A solitary self-appraisal, it says, is not enough. You can be honest on paper in a way that costs you nothing.",
+    "On who hears it, the book is practical rather than pious. Think well before choosing. It suggests a priest if you have one, a doctor, a psychologist, or simply a close-mouthed and understanding friend — someone who can keep a confidence, who grasps what you are doing, and who will not try to change your plan. It also draws a line most people need drawing: you may not unburden yourself onto someone the telling would hurt. We have no right to save our own skin at another person's expense. Be hard on yourself, considerate of others. And if there is genuinely no one, the step may wait — but only if you are ready to take it at the first opportunity, and not as an excuse.",
+    "The account of afterwards is not modest. We can look the world in the eye. Our fears fall from us. All of it hangs on two words in the same sentence: withholding nothing. Then the book sends you home to sit somewhere quiet for an hour and read the first five steps back, asking whether the work is solid, whether the stones are properly in place, whether you tried to make mortar without sand. Be honest about what you left out. The thing you are planning not to mention is usually the thing the step is for."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "5.Admitted to God",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 10
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Having made our personal inventory",
+     "label": "Where the book takes it up",
+     "why": "The opening of Into Action — and the paragraph that says defects where the step says wrongs.",
+     "paraIndex": 0
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "This is perhaps difficult",
+     "label": "\"Hung on to some of the worst items in stock\"",
+     "why": "The best reason first, and what the book saw happen to people who kept something back.",
+     "paraIndex": 1
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "We must be entirely honest with somebody",
+     "label": "Choosing who hears it",
+     "why": "The book thinking through the candidates, without insisting on any of them.",
+     "paraIndex": 5
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "If we cannot, or would rather not do this",
+     "label": "\"Hard on ourself, but always considerate of others\"",
+     "why": "The limit on what you may put onto someone it would injure.",
+     "paraIndex": 6
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "We pocket our pride and go to it",
+     "label": "Withholding nothing, and what follows",
+     "why": "What the book says the far side of this step is like.",
+     "paraIndex": 9
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Returning home we find a place where we can be quiet",
+     "label": "The arch, and reading the five back",
+     "why": "The review the book asks for afterwards, before anyone moves on to step six.",
+     "paraIndex": 10
+    }
+   ],
+   "questions": [
+    {
+     "id": "s5-q1",
+     "text": "Who are you going to tell? If no name has come to mind, what is the objection to each of the ones that did?"
+    },
+    {
+     "id": "s5-q2",
+     "text": "The book wants someone who can keep a confidence and will not try to change your plan. Does the person you have in mind pass both tests?"
+    },
+    {
+     "id": "s5-q3",
+     "text": "What are you planning to leave out? Write it down here, even if you write it nowhere else."
+    },
+    {
+     "id": "s5-q4",
+     "text": "What do you expect them to think of you afterwards? Where did that expectation come from?"
+    },
+    {
+     "id": "s5-q5",
+     "text": "Is anything in your inventory genuinely not yours to disclose — and are you certain that is the real reason for leaving it out?"
+    },
+    {
+     "id": "s5-q6",
+     "text": "The book describes people who kept back the worst items in stock and drank over it. What would yours be?"
+    },
+    {
+     "id": "s5-q7",
+     "text": "If you are postponing this: is it that there is nobody, or that there is nobody you want?"
+    },
+    {
+     "id": "s5-q8",
+     "text": "Afterwards — what actually happened, and what is still unsaid?"
+    }
+   ],
+   "work": {
+    "kind": "sittings",
+    "count": {
+     "one": "sitting",
+     "many": "sittings"
+    },
+    "intro": "A record of the telling, kept with its date. If you go back later and say the thing you left out, that is a second entry rather than a correction of the first.",
+    "promptLabel": "Sat down on",
+    "fields": [
+     {
+      "id": "who",
+      "label": "Who I sat with",
+      "prompt": "A name, or whatever you want to call them here."
+     },
+     {
+      "id": "covered",
+      "label": "What I took them through",
+      "prompt": "Roughly. This is a record that it happened, not a second inventory."
+     },
+     {
+      "id": "heldBack",
+      "label": "What I held back",
+      "prompt": "Left empty is an answer too. So is coming back to fill it in.",
+      "private": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "step06",
+   "number": 6,
+   "shortTitle": "Entirely ready",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "6.Were entirely ready",
+    "paraIndex": 11
+   },
+   "explanation": [
+    "Sixty-five words. That is the whole of what this book gives step six, and it is worth knowing before you go looking for more. It asks one question, then asks it again harder: are we now ready to let God remove from us all the things which we have admitted are objectionable? Can He now take them all — every one?",
+    "The words doing the work are entirely and all these. Not the ones you have grown tired of, or the ones that have started to embarrass you in front of people. Then comes the sentence that looks like a way out and is not: should we still cling to something we will not let go, we ask God to help us be willing. You are not required to arrive willing. You are required to name the thing you are still holding, and stop calling it something else.",
+    "These defects points backwards, not outwards. It means the particular things on the list you made in step four — not a general audit of human failings, which is always more comfortable. If you want the book's own name for what sits underneath them, it is a chapter earlier, and it is not flattering: selfishness, self-centeredness, driven by a hundred forms of fear, self-delusion, self-seeking and self-pity."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "6.Were entirely ready",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 11
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "If we can answer to our satisfaction",
+     "label": "Everything the book says about it",
+     "why": "Sixty-five words, including the line to use when you are still clinging to something.",
+     "paraIndex": 11
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "Selfishness-self-centeredness!",
+     "label": "What the defects are, underneath",
+     "why": "The book naming the root rather than the symptoms.",
+     "paraIndex": 27
+    },
+    {
+     "sectionId": "ch01",
+     "anchor": "My friend promised when these things were done",
+     "label": "Willingness, honesty and humility",
+     "why": "Named as the essential requirements, in Bill's account of being told how this works.",
+     "paraIndex": 62
+    }
+   ],
+   "questions": [
+    {
+     "id": "s6-q1",
+     "text": "Go back to your step four. Which defect on it are you genuinely ready to be rid of?"
+    },
+    {
+     "id": "s6-q2",
+     "text": "Which one are you still holding? Name it plainly, without the reason attached."
+    },
+    {
+     "id": "s6-q3",
+     "text": "What does that one still do for you? Nobody keeps a defect that has stopped paying."
+    },
+    {
+     "id": "s6-q4",
+     "text": "The step says entirely ready, and all these. Where are you quietly negotiating for an exception?"
+    },
+    {
+     "id": "s6-q5",
+     "text": "Who would notice first if this were actually removed — and how would you feel about them noticing?"
+    },
+    {
+     "id": "s6-q6",
+     "text": "Are you willing to be made willing? That is a different question from the one above, and the book allows it."
+    },
+    {
+     "id": "s6-q7",
+     "text": "What are you afraid you would be without it?"
+    },
+    {
+     "id": "s6-q8",
+     "text": "If you have been here before: what were you not ready for last time, and where does it stand now?"
+    }
+   ],
+   "work": {
+    "kind": "carried-defects",
+    "count": {
+     "one": "defect answered",
+     "many": "defects answered"
+    },
+    "intro": "The defects you named in step four, carried through so you are answering about the real ones rather than about defects in general. Each gets an honest answer, not a tick.",
+    "from": {
+     "stepId": "step04",
+     "columns": [
+      {
+       "tableId": "resentments",
+       "columnId": "part"
+      },
+      {
+       "tableId": "conduct",
+       "columnId": "fault"
+      }
+     ]
+    },
+    "states": [
+     {
+      "id": "ready",
+      "label": "Ready to have it removed"
+     },
+     {
+      "id": "clinging",
+      "label": "Still holding on to this",
+      "hint": "The book's answer to this is not to force it. It is to ask for help being willing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "step07",
+   "number": 7,
+   "shortTitle": "Humbly asked",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "7.Humbly asked",
+    "paraIndex": 12
+   },
+   "explanation": [
+    "Sixty-nine words, and most of them are the prayer itself. The book does not explain step seven. It tells you what to say, and then says: we have then completed step seven. That is the entire treatment, and the brevity is not an oversight — steps six and seven are the hinge between the inventory behind you and the amends in front, and the book clearly expects you to spend less time here than you will spend on either side.",
+    "The word to sit with is humbly. Bill's own account of this working puts it about as plainly as it can be put: there had been a humble willingness to have Him with me — and He came. Not a performance of humility, and not self-abasement, which is only pride facing the other way. Something closer to the end of arguing.",
+    "One caution, which is in the book and is better had now than later. Writing to families about what to expect, it says a man's defects of character are not going to disappear over night, and that he has entered upon a period of growth. Nothing in step seven promises the shortcomings are gone by Thursday. It is asked once, and then by most people many times."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "7.Humbly asked",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 12
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "When ready, we say something like this",
+     "label": "The prayer, and the whole of the step",
+     "why": "What the book gives you to say, ending with we have then completed step seven.",
+     "paraIndex": 12
+    },
+    {
+     "sectionId": "ch01",
+     "anchor": "The real significance of my experience in the Cathedral",
+     "label": "\"A humble willingness — and He came\"",
+     "why": "The nearest the book comes to saying what humbly means here.",
+     "paraIndex": 57
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "When working with a man and his family",
+     "label": "Not overnight, but a period of growth",
+     "why": "The book's own brake on expecting the shortcomings to go at once.",
+     "paraIndex": 35
+    }
+   ],
+   "questions": [
+    {
+     "id": "s7-q1",
+     "text": "Say the prayer in your own words first. What comes out when you are not borrowing the phrasing?"
+    },
+    {
+     "id": "s7-q2",
+     "text": "What does humbly mean to you here — and is what you are picturing actually humility, or just feeling bad?"
+    },
+    {
+     "id": "s7-q3",
+     "text": "You are asking for these to be removed. Which one would you miss?"
+    },
+    {
+     "id": "s7-q4",
+     "text": "The prayer asks for removal of what stands in the way of usefulness. Useful to whom, in your case?"
+    },
+    {
+     "id": "s7-q5",
+     "text": "Where have you asked for something to be taken away while keeping hold of it yourself?"
+    },
+    {
+     "id": "s7-q6",
+     "text": "The book warns families that this is a period of growth, not an overnight change. What are you expecting, honestly?"
+    },
+    {
+     "id": "s7-q7",
+     "text": "If nothing feels different tomorrow, what will you conclude — and is that conclusion fair?"
+    },
+    {
+     "id": "s7-q8",
+     "text": "If you have taken this step before: what has actually changed since, and what has not moved at all?"
+    }
+   ],
+   "work": {
+    "kind": "prayer",
+    "count": {
+     "one": "time asked",
+     "many": "times asked"
+    },
+    "intro": "Asked more than once by most people. Each time is kept with its date rather than replacing the last, so you can see the years it took rather than only the latest.",
+    "prayerRef": {
+     "sectionId": "ch06",
+     "anchor": "When ready, we say something like this",
+     "paraIndex": 12
+    },
+    "promptLabel": "Asked today"
+   }
+  },
+  {
+   "id": "step08",
+   "number": 8,
+   "shortTitle": "The list",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "8.Made a list of all persons",
+    "paraIndex": 13
+   },
+   "explanation": [
+    "You have already made most of this list. The book says so plainly — we have a list of all persons we have harmed and to whom we are willing to make amends; we made it when we took inventory. Step eight is largely a matter of going back to step four, pulling the names out of it, and being honest about the ones you left off.",
+    "The step has two halves and only the first is clerical. Made a list is work you can do in an evening. Became willing to make amends to them all is not, and the book knows it: if we haven't the will to do this, we ask until it comes. That is the whole instruction. Not force it, not fake it, not wait for it to arrive on its own. Ask until it comes, and in the meantime keep the name on the list.",
+    "The hard part is what counts as harm. If you only write down money owed and promises broken, the list will be too short and you will know it. The book's picture is a tornado roaring through the lives of others — hearts broken, sweet relationships dead, affections uprooted — and its joke about the farmer coming up from the cyclone cellar to say don't see anything the matter here, Ma, ain't it grand the wind stopped blowin'. Sobriety is not the repair. It is what makes the repair possible.",
+    "Note what the step does not ask. Not that you forgive anyone, not that you decide who deserves an amend, not that you work out yet what you will actually do or say. Whether an amend can be made at all, and whether making it would injure someone, is step nine's problem. Here you are only naming people and telling the truth about your willingness."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "8.Made a list of all persons",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 13
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Now we need more action",
+     "label": "\"We made it when we took inventory\"",
+     "why": "The book opening steps eight and nine together, and what to do when the will is not there.",
+     "paraIndex": 13
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "If we have been thorough about our personal inventory",
+     "label": "Where the list came from",
+     "why": "Step four closing with the people you hurt already listed, and the willingness already named.",
+     "paraIndex": 79
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "The alcoholic is like a tornado",
+     "label": "The tornado, and the farmer",
+     "why": "What harm means, for anyone whose list is coming out suspiciously short.",
+     "paraIndex": 32
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Yes, there is a long period of reconstruction ahead",
+     "label": "\"A remorseful mumbling won't fill the bill\"",
+     "why": "On the people closest to you, who are usually the hardest names to write down.",
+     "paraIndex": 33
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Although these reparations take innumerable forms",
+     "label": "What being willing costs",
+     "why": "Willingness stated at full price — position, reputation, jail — before you agree to it.",
+     "paraIndex": 20
+    }
+   ],
+   "questions": [
+    {
+     "id": "s8-q1",
+     "text": "Go through your step four and take the names out. Who is on it?"
+    },
+    {
+     "id": "s8-q2",
+     "text": "Who did you leave off, and what was the reason you gave yourself while doing it?"
+    },
+    {
+     "id": "s8-q3",
+     "text": "Whom have you harmed who never knew it? They belong on the list too."
+    },
+    {
+     "id": "s8-q4",
+     "text": "Where are you counting sobriety as the repair — the farmer's ain't it grand the wind stopped blowin'?"
+    },
+    {
+     "id": "s8-q5",
+     "text": "Which name are you least willing about? Say what the unwillingness actually is: shame, fear, or that you think they had it coming."
+    },
+    {
+     "id": "s8-q6",
+     "text": "Is anyone on this list mainly because you want something back from them — forgiveness, a hearing, a chance to explain?"
+    },
+    {
+     "id": "s8-q7",
+     "text": "Are you on your own list? The book does not put you there, and you may have views about that."
+    },
+    {
+     "id": "s8-q8",
+     "text": "For the names you are not willing about: have you asked, in the way the book means, or only waited?"
+    }
+   ],
+   "work": {
+    "kind": "amends-list",
+    "count": {
+     "one": "name",
+     "many": "names"
+    },
+    "intro": "The names, and what the harm was. This is the list step nine then works through, so it is written once and lived with rather than made again.",
+    "from": {
+     "stepId": "step04",
+     "columns": [
+      {
+       "tableId": "conduct",
+       "columnId": "whom"
+      }
+     ]
+    },
+    "columns": [
+     {
+      "id": "who",
+      "label": "Who"
+     },
+     {
+      "id": "harm",
+      "label": "What the harm was"
+     }
+    ],
+    "states": [
+     {
+      "id": "willing",
+      "label": "Willing"
+     },
+     {
+      "id": "not-yet",
+      "label": "Not willing yet",
+      "hint": "The name stays on the list. The book's instruction is to ask until the will comes, not to take them off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "step09",
+   "number": 9,
+   "shortTitle": "Amends",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "9.Made direct amends",
+    "paraIndex": 14
+   },
+   "explanation": [
+    "Direct is the word that makes this step difficult, and it is chosen. Not an apology thought about, not a private resolution to do better, not a donation made in someone's general direction. You go to the person. The book's instruction on manner is one of the most quoted lines it has, and it is worth having by heart before you knock on anyone's door: we are there to sweep off our side of the street. His faults are not discussed. We stick to our own.",
+    "Then the exception, which is in the step itself and is not a loophole for your comfort. Except when to do so would injure them or others. The book is unusually firm here in both directions. It says do not be the hasty and foolish martyr who would needlessly sacrifice others to save himself, and it says that where other people would be implicated you secure their consent first. What it will not let you do is use somebody else's welfare as cover for your own embarrassment. The test is whether the injury would fall on them or on you.",
+    "On what it costs: you may lose your position or reputation, or face jail, and the book's answer is that you must be willing. Its promise about how these go is more modest than people remember — in nine cases out of ten the unexpected happens, feuds of years' standing can melt away in an hour, and if somebody throws you out of his office, you have still done your part. It's water over the dam. The outcome was never the thing you were responsible for.",
+    "Some of it cannot be done. There may be wrongs you can never fully right, people who cannot be seen, cases where postponement is genuinely valid rather than convenient. The book allows all three and then closes the exits: we don't worry about them if we can honestly say we would right them if we could, some people get an honest letter instead, and we don't delay if it can be avoided. Sensible, tactful, considerate, humble — and, it adds, without being servile. As God's people we stand on our feet; we don't crawl before anyone."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "9.Made direct amends",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 14
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Under no condition do we criticize such a person",
+     "label": "\"We stick to our own\"",
+     "why": "How the book says to conduct the conversation, and what not to bring into it.",
+     "paraIndex": 16
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Usually, however, other people are involved",
+     "label": "The hasty and foolish martyr",
+     "why": "The except-when clause worked through with a real case rather than stated in the abstract.",
+     "paraIndex": 21
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Before taking drastic action which might implicate other people",
+     "label": "Whose consent you need first",
+     "why": "The rule in two sentences, including what to do once you have it.",
+     "paraIndex": 23
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "In nine cases out of ten the unexpected happens",
+     "label": "What usually happens, and what if it does not",
+     "why": "Including the one about being thrown out of his office.",
+     "paraIndex": 17
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "There may be some wrongs we can never fully right",
+     "label": "The ones you cannot put right",
+     "why": "Letters, postponement, and the line about not crawling before anyone.",
+     "paraIndex": 35
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "If we are painstaking about this phase of our development",
+     "label": "What the book says comes of it",
+     "why": "The promises, printed here at the end of the amends and not anywhere later.",
+     "paraIndex": 36
+    }
+   ],
+   "questions": [
+    {
+     "id": "s9-q1",
+     "text": "Take one name. What, concretely, is the amend — the words, the money, the changed behaviour? Vagueness here is usually avoidance."
+    },
+    {
+     "id": "s9-q2",
+     "text": "Where are you planning to explain yourself rather than sweep your own side of the street?"
+    },
+    {
+     "id": "s9-q3",
+     "text": "Which amend would genuinely injure someone if you made it — and who is the someone? Be exact."
+    },
+    {
+     "id": "s9-q4",
+     "text": "Now check that answer. Would the injury fall on them, or on you?"
+    },
+    {
+     "id": "s9-q5",
+     "text": "Whose consent do you need before you can do this without dragging someone else into it?"
+    },
+    {
+     "id": "s9-q6",
+     "text": "What are you afraid will happen? Say what you would lose, then say whether you are willing to lose it."
+    },
+    {
+     "id": "s9-q7",
+     "text": "If they refuse to see you, or hear you out and stay angry, what then? Decide that now rather than in the doorway."
+    },
+    {
+     "id": "s9-q8",
+     "text": "Which of these are you postponing for a valid reason, and which for a comfortable one?"
+    }
+   ],
+   "work": {
+    "kind": "amends-progress",
+    "count": {
+     "one": "amend recorded",
+     "many": "amends recorded"
+    },
+    "intro": "Step eight's list again, this time with what happened. This one is not finished and put away — it is kept for years, and an entry can change status more than once.",
+    "from": {
+     "stepId": "step08",
+     "work": "amends-list"
+    },
+    "statuses": [
+     {
+      "id": "not-yet",
+      "label": "Not yet"
+     },
+     {
+      "id": "planned",
+      "label": "Planned"
+     },
+     {
+      "id": "made",
+      "label": "Made"
+     },
+     {
+      "id": "letter",
+      "label": "Letter sent",
+      "hint": "The book's answer for people who cannot be seen."
+     },
+     {
+      "id": "withheld",
+      "label": "Withheld — it would injure someone",
+      "hint": "Name who, so this can be read back honestly later."
+     },
+     {
+      "id": "impossible",
+      "label": "Cannot be put right",
+      "hint": "Kept on the list rather than removed, with what you would do if you could."
+     }
+    ],
+    "fields": [
+     {
+      "id": "outcome",
+      "label": "What happened",
+      "prompt": "Theirs as well as yours. The book is clear the outcome was never the part you were responsible for."
+     }
+    ],
+    "promptLabel": "On"
+   }
+  },
+  {
+   "id": "step10",
+   "number": 10,
+   "shortTitle": "Continued",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "10.Continued to take personal inventory",
+    "paraIndex": 15
+   },
+   "explanation": [
+    "Something changes here, and it changes for the rest of the book. Steps one to nine are taken. Ten, eleven and twelve are practised. The book says so in as many words: this is not an overnight matter, it should continue for our life time. There is no version of step ten you complete.",
+    "It gives you four things to watch — selfishness, dishonesty, resentment and fear — which are the same four the inventory turned up, now in the present tense. And it gives you a sequence to run when one shows up, in which the striking thing is the speed. Ask at once. Discuss it immediately. Make amends quickly. Nothing here is scheduled for the weekend, because the point is to stop the thing accumulating into another step four.",
+    "Then the part people leave off when they quote it: and then we resolutely turn our thoughts to someone we can help. The inventory is not meant to end with you looking at yourself. It ends with you looking away. Love and tolerance of others is our code — which the book offers as a working method rather than as sentiment.",
+    "One caution, and it is the book's own. It is easy to let up on the spiritual program of action and rest on our laurels. What you have is described as a daily reprieve contingent on the maintenance of our spiritual condition — not a cure, and not a thing you did once in a good year. If you want the reward stated, it is a page earlier: we have ceased fighting anything or anyone, even alcohol."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "10.Continued to take personal inventory",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition.",
+     "paraIndex": 15
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "This thought brings us to step ten",
+     "label": "The whole of step ten",
+     "why": "The four things to watch, the sequence to run, and where it is meant to end up.",
+     "paraIndex": 38
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "And we have ceased fighting anything or anyone",
+     "label": "\"A position of neutrality\"",
+     "why": "What the book says this daily business is actually for.",
+     "paraIndex": 39
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "It is easy to let up on the spiritual program of action",
+     "label": "A daily reprieve, not a cure",
+     "why": "The warning about resting on your laurels, and the terms the reprieve is held on.",
+     "paraIndex": 40
+    },
+    {
+     "sectionId": "ch05",
+     "anchor": "If we were to live, we had to be free of anger",
+     "label": "Why resentment is the one to watch",
+     "why": "From the inventory chapter: the grouch and the brainstorm are a luxury you cannot afford.",
+     "paraIndex": 63
+    }
+   ],
+   "questions": [
+    {
+     "id": "s10-q1",
+     "text": "Today: were you selfish, dishonest, resentful or afraid? Take them one at a time rather than as a mood."
+    },
+    {
+     "id": "s10-q2",
+     "text": "What did you notice and then decide to deal with later? Later is the part the book is arguing with."
+    },
+    {
+     "id": "s10-q3",
+     "text": "Do you owe an apology to anyone from today? Name them."
+    },
+    {
+     "id": "s10-q4",
+     "text": "Where were you right, and made sure everyone knew it?"
+    },
+    {
+     "id": "s10-q5",
+     "text": "The step says promptly. What is your actual lag between knowing you were wrong and saying so?"
+    },
+    {
+     "id": "s10-q6",
+     "text": "Whom could you help this week? The book puts that at the end of the inventory on purpose."
+    },
+    {
+     "id": "s10-q7",
+     "text": "Where are you resting on your laurels — treating the reprieve as though it had been made permanent?"
+    },
+    {
+     "id": "s10-q8",
+     "text": "What is the one thing you have been carrying for weeks that a prompt admission would have closed?"
+    }
+   ],
+   "work": {
+    "kind": "daily-entries",
+    "count": {
+     "one": "day",
+     "many": "days"
+    },
+    "intro": "Short entries, one a day, kept as a run rather than as a journal. A line is enough. The point is the streak of noticing, not the writing.",
+    "watch": [
+     {
+      "id": "selfish",
+      "label": "Selfish"
+     },
+     {
+      "id": "dishonest",
+      "label": "Dishonest"
+     },
+     {
+      "id": "resentful",
+      "label": "Resentful"
+     },
+     {
+      "id": "afraid",
+      "label": "Afraid"
+     }
+    ],
+    "fields": [
+     {
+      "id": "what",
+      "label": "What came up",
+      "prompt": "A line will do."
+     },
+     {
+      "id": "owed",
+      "label": "Anything owed",
+      "prompt": "An apology, an amend, something to say to someone."
+     },
+     {
+      "id": "done",
+      "label": "Put right",
+      "prompt": "Left empty is honest. It is also the thing to look at over a month."
+     }
+    ],
+    "promptLabel": "Today"
+   }
+  },
+  {
+   "id": "step11",
+   "number": 11,
+   "shortTitle": "Prayer and meditation",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "11.Sought through prayer",
+    "paraIndex": 16
+   },
+   "explanation": [
+    "The step contains its own limit, and it is the most distinctive thing about it: praying only for knowledge of His will for us and the power to carry that out. Not for outcomes. Not for the thing you want, however reasonable it is. The book is not squeamish about why — left to ourselves we pray for what suits us, and then call the answer guidance.",
+    "What it actually gives you is a routine, in three parts. At night, a review: were we resentful, selfish, dishonest, or afraid? Do we owe an apology? Were we thinking of ourselves most of the time? On waking, a request that the day's thinking be directed, and specifically that it be divorced from self-pity, dishonest or self-seeking motives. And through the day, a pause — we pause when agitated or doubtful and ask for the right thought or action.",
+    "That nightly review sits under step eleven in this book, although it reads like step ten and most people work it there. Both readings are defensible. It is worth knowing that the arrangement is the book's, not a mistake in this app.",
+    "The book is also practical about the parts that do not come easily. On indecision: we ask for an intuitive thought, then we relax and take it easy, we don't struggle — and it admits that early on you are unlikely to be much good at telling inspiration from your own preferences. On self-consciousness about prayer: we shouldn't be shy on this matter, better men than we are using it constantly. And on the whole apparatus, four words that are either the most honest or the most infuriating in the chapter, depending on the day: it works — it really does."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "11.Sought through prayer",
+     "label": "The step itself",
+     "why": "As it is printed in the 1939 edition, including the limit on what to pray for.",
+     "paraIndex": 16
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "Step eleven suggests prayer and meditation",
+     "label": "\"We shouldn't be shy on this matter\"",
+     "why": "The book opening the subject, for anyone who finds it awkward.",
+     "paraIndex": 42
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "When we retire at night",
+     "label": "The evening review",
+     "why": "The questions to ask, and the warning against turning them into remorse.",
+     "paraIndex": 43
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "On awakening let us think about the twenty-four hours ahead",
+     "label": "The morning",
+     "why": "What to ask before the day starts, and what to ask to be rid of.",
+     "paraIndex": 44
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "In thinking about our day we may face indecision",
+     "label": "When you cannot tell what to do",
+     "why": "Including the admission that you will not be good at this at first.",
+     "paraIndex": 45
+    },
+    {
+     "sectionId": "ch06",
+     "anchor": "As we go through the day, we pause when agitated or doubtful",
+     "label": "The pause, during the day",
+     "why": "The third part of the routine, and the one that has to happen in company.",
+     "paraIndex": 48
+    }
+   ],
+   "questions": [
+    {
+     "id": "s11-q1",
+     "text": "What do you actually pray for? Compare it honestly with knowledge of His will and the power to carry it out."
+    },
+    {
+     "id": "s11-q2",
+     "text": "Which of the three — morning, evening, the pause — do you do least, and what is in the way?"
+    },
+    {
+     "id": "s11-q3",
+     "text": "Tonight: were you thinking of yourself most of the time, or of what you could pack into the stream of life?"
+    },
+    {
+     "id": "s11-q4",
+     "text": "The book warns against drifting into worry, remorse or morbid reflection. Does your review do that? What would stop it?"
+    },
+    {
+     "id": "s11-q5",
+     "text": "Where are you asking for guidance about a decision you have already made?"
+    },
+    {
+     "id": "s11-q6",
+     "text": "What does conscious contact mean to you, in plain words and without borrowing anyone's?"
+    },
+    {
+     "id": "s11-q7",
+     "text": "When did you last pause before reacting? What happened that time?"
+    },
+    {
+     "id": "s11-q8",
+     "text": "If the word prayer is the obstacle, what would you call this if you had to name it yourself?"
+    }
+   ],
+   "work": {
+    "kind": "daily-practice",
+    "count": {
+     "one": "day",
+     "many": "days"
+    },
+    "intro": "The book's three parts, kept as a practice rather than a diary. Answer what you did, leave the rest — a thin week is information too.",
+    "parts": [
+     {
+      "id": "morning",
+      "label": "Morning",
+      "ref": {
+       "sectionId": "ch06",
+       "anchor": "On awakening let us think about the twenty-four hours ahead"
+      },
+      "prompt": "What is ahead, and what you asked to be free of before starting."
+     },
+     {
+      "id": "pause",
+      "label": "The pause",
+      "ref": {
+       "sectionId": "ch06",
+       "anchor": "As we go through the day, we pause when agitated or doubtful"
+      },
+      "prompt": "Where you stopped before reacting today, and what came of it."
+     },
+     {
+      "id": "evening",
+      "label": "Evening",
+      "ref": {
+       "sectionId": "ch06",
+       "anchor": "When we retire at night"
+      },
+      "prompt": "Resentful, selfish, dishonest or afraid? Anything owed? What could have been done better?"
+     }
+    ],
+    "promptLabel": "Today"
+   }
+  },
+  {
+   "id": "step12",
+   "number": 12,
+   "shortTitle": "Carried the message",
+   "text": {
+    "sectionId": "ch05",
+    "anchor": "12.Having had a spiritual experience",
+    "paraIndex": 17
+   },
+   "explanation": [
+    "Three clauses, and the first is a claim about you rather than an instruction. Having had a spiritual experience as the result of these steps — the 1939 wording, where later editions read awakening. The book means it as the result of the nine steps behind you, not as a separate event you wait for.",
+    "The middle clause has a whole chapter to itself, and it opens by putting the case for it entirely in terms of your own survival: nothing will so much insure immunity from drinking as intensive work with other alcoholics. It works when other activities fail. Helping others is the foundation stone of your recovery. This is not framed as charity, and the book is blunt that it costs — sleep, evenings, your business, your telephone at any hour.",
+    "It is equally blunt about restraint, which is the part that gets forgotten. Do not chase someone who will not work with you; to spend too much time on any one situation is to deny some other alcoholic an opportunity. Do not force yourself on anyone. And if he prefers a different approach entirely, encourage him to follow his own conscience — we have no monopoly on God; we merely have an approach that worked with us.",
+    "The third clause, in all our affairs, is the one that outlasts the rest. The book's test of it is not piety but ordinary competence: assuming we are spiritually fit, we can do all sorts of things alcoholics are not supposed to do. Which leaves the last page, and the only instruction the book ends on — abandon yourself to God as you understand God, clear away the wreckage of your past, give freely of what you find, and join us."
+   ],
+   "references": [
+    {
+     "sectionId": "ch05",
+     "anchor": "12.Having had a spiritual experience",
+     "label": "The step itself",
+     "why": "As printed in 1939 — spiritual experience, where later editions read awakening.",
+     "paraIndex": 17
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "Practical experience shows that nothing will so much insure immunity",
+     "label": "\"You can help when no one else can\"",
+     "why": "The twelfth suggestion, put first in terms of what it does for you.",
+     "paraIndex": 0
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "Never avoid these responsibilities",
+     "label": "The foundation stone, and what it costs",
+     "why": "The Good Samaritan every day, itemised — sleep, pleasures, business, the telephone.",
+     "paraIndex": 24
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "Do not be discouraged if your prospect does not respond at once",
+     "label": "When to stop trying",
+     "why": "On not chasing a man who will not work with you, and why that is not giving up.",
+     "paraIndex": 21
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "If he thinks he can do the job in some other way",
+     "label": "\"We have no monopoly on God\"",
+     "why": "What to do when someone wants a different road entirely.",
+     "paraIndex": 20
+    },
+    {
+     "sectionId": "ch07",
+     "anchor": "Assuming we are spiritually fit",
+     "label": "In all our affairs",
+     "why": "The third clause tested against ordinary life rather than against piety.",
+     "paraIndex": 37
+    },
+    {
+     "sectionId": "ch11",
+     "anchor": "Abandon yourself to God as you understand God",
+     "label": "The last paragraph in the book",
+     "why": "Where all of it is going, in four sentences.",
+     "paraIndex": 54
+    }
+   ],
+   "questions": [
+    {
+     "id": "s12-q1",
+     "text": "What happened to you, in your own words? Not what you are supposed to say happened."
+    },
+    {
+     "id": "s12-q2",
+     "text": "Whom have you actually sat with? Not intended to, not felt for — sat with."
+    },
+    {
+     "id": "s12-q3",
+     "text": "Where are you carrying the message by talking about yourself?"
+    },
+    {
+     "id": "s12-q4",
+     "text": "Is there someone you are chasing who will not work with you? What is keeping you on it?"
+    },
+    {
+     "id": "s12-q5",
+     "text": "Whom have you quietly written off, and on what evidence?"
+    },
+    {
+     "id": "s12-q6",
+     "text": "\"In all our affairs.\" Which affair is the exception you have been making — work, money, family, the internet?"
+    },
+    {
+     "id": "s12-q7",
+     "text": "Where do you behave one way in the rooms and another way outside them?"
+    },
+    {
+     "id": "s12-q8",
+     "text": "What have you been given that you are not giving freely?"
+    }
+   ],
+   "work": {
+    "kind": "people-worked-with",
+    "count": {
+     "one": "person",
+     "many": "people"
+    },
+    "intro": "Who you have sat with, and what came of it. Kept because it is easy to forget how many there have been, and easy to remember only the ones that went badly.",
+    "columns": [
+     {
+      "id": "who",
+      "label": "Who",
+      "hint": "A first name or initials is enough."
+     },
+     {
+      "id": "how",
+      "label": "How it came about"
+     },
+     {
+      "id": "what",
+      "label": "What happened",
+      "hint": "Theirs and yours. The book is clear the outcome was never the part you were responsible for."
+     }
+    ],
+    "states": [
+     {
+      "id": "ongoing",
+      "label": "Still in touch"
+     },
+     {
+      "id": "ended",
+      "label": "Not in touch"
+     },
+     {
+      "id": "unknown",
+      "label": "Do not know",
+      "hint": "The commonest answer, and not a failure."
+     }
+    ],
+    "promptLabel": "First sat down"
+   }
+  }
+ ]
+}
