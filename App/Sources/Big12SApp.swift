@@ -3,6 +3,7 @@ import UserNotifications
 
 @main
 struct Big12SApp: App {
+    @UIApplicationDelegateAdaptor(SystemAppDelegate.self) private var appDelegate
     @StateObject private var store = Store.shared
     init() { UNUserNotificationCenter.current().delegate = NotificationRouter.shared }
 

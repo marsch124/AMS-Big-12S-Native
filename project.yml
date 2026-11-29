@@ -20,6 +20,10 @@ targets:
     sources:
       - path: App/Sources
       - path: App/Resources
+      - path: Shared
+    dependencies:
+      - target: AMSBig12SWidgets
+        embed: true
     entitlements:
       path: App/Config/AMSBig12S.entitlements
       properties:
@@ -51,6 +55,11 @@ targets:
           - CFBundleURLName: io.github.marsch124.amsbig12s
             CFBundleURLSchemes: [big12s]
         NSSupportsLiveActivities: true
+        UIApplicationShortcutItems:
+          - UIApplicationShortcutItemType: io.github.marsch124.amsbig12s.craving
+            UIApplicationShortcutItemTitle: I have a craving
+            UIApplicationShortcutItemIconSymbolName: lifebuoy
+            UIApplicationShortcutItemUserInfo: {url: "big12s://craving"}
         NSContactsUsageDescription: Only to pick your sponsor, sponsee or spouse — nothing else is read.
         NSCalendarsWriteOnlyAccessUsageDescription: To add a meeting to your calendar when you ask.
         UILaunchScreen:
@@ -64,6 +73,29 @@ targets:
             NSUbiquitousContainerIsDocumentScopePublic: false
             NSUbiquitousContainerName: Big 12S
             NSUbiquitousContainerSupportedFolderLevels: Any
+  AMSBig12SWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Big 12S
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.marsch124.amsbig12s.Widgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Widgets/Info.plist
+        SKIP_INSTALL: YES
   AMSBig12STests:
     type: bundle.unit-test
     platform: iOS

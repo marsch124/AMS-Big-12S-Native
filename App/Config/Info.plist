@@ -68,6 +68,22 @@
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 	</dict>
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>lifebuoy</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>I have a craving</string>
+			<key>UIApplicationShortcutItemType</key>
+			<string>io.github.marsch124.amsbig12s.craving</string>
+			<key>UIApplicationShortcutItemUserInfo</key>
+			<dict>
+				<key>url</key>
+				<string>big12s://craving</string>
+			</dict>
+		</dict>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
