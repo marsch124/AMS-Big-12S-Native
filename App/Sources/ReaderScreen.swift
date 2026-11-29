@@ -17,6 +17,8 @@ struct ReaderScreen: View {
     @State private var noteTarget: NoteTarget?
     @State private var notesFor: NoteTarget?
     @State private var highlight: Int?
+    /// A page the app turned to itself (opening a passage, a reference): just looking — the reading place does not move until you swipe.
+    @State private var turnedByApp: Int?
     @Environment(\.colorScheme) private var scheme
 
     private let lib = Library.shared
@@ -72,6 +74,7 @@ struct ReaderScreen: View {
         .sheet(item: $noteTarget, onDismiss: { rebuild(at: firstPara) }) { t in NoteEditor(note: nil, sectionId: t.sectionId, paraIndex: t.para) }
         .sheet(item: $notesFor, onDismiss: { rebuild(at: firstPara) }) { t in ParagraphNotesSheet(target: t) }
         .onChange(of: pageIndex) { _, i in
+            if i == turnedByApp { turnedByApp = nil; return }
             if i < pages.count { store.setPosition(current, pages[i].firstPara) }
         }
         .onChange(of: scheme) { _, _ in rebuild(at: firstPara) }
@@ -125,7 +128,9 @@ struct ReaderScreen: View {
         let pageSize = CGSize(width: min(size.width, 680) - 2 * ReaderStyle.inset, height: size.height - 70)
         pages = Paginator.pages(for: s, noted: marks, style: style, pageSize: pageSize)
         let target = para ?? 0
-        pageIndex = pages.firstIndex { $0.firstPara <= target && target <= $0.lastPara } ?? 0
+        let page = pages.firstIndex { $0.firstPara <= target && target <= $0.lastPara } ?? 0
+        if page != pageIndex { turnedByApp = page }
+        pageIndex = page
         if let p = startPara, para == p, current == sectionId { flash(p) }
     }
 

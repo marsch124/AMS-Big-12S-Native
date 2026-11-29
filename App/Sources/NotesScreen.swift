@@ -171,7 +171,7 @@ struct NoteCard: View {
         let tag = note.s("tag")
         let step = Notes.isStep(note) ? lib.step(note.s("stepId")) : nil
         let place = Notes.place(note)
-        let where_: String = step.map { "Step \($0["number"]?.string ?? "") · \($0["shortTitle"]?.string ?? "")" }
+        let where_: String = step.map { "Step \(Int($0["number"]?.number ?? Double($0["number"]?.string ?? "") ?? 0)) · \($0["shortTitle"]?.string ?? "")" }
             ?? (Notes.isStandalone(note) ? "" : lib.section(note.s("sectionId"))?.title ?? "Unknown section")
         let quote: String = place.flatMap { lib.section($0.sectionId).map { Notes.firstWords($0.paragraphs[place!.para], 26) } }
             ?? (Notes.isAnswer(note) ? Notes.firstWords(questionText(note.s("stepId"), note.s("questionId")), 26) : "")
