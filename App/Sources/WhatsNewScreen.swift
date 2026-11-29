@@ -10,6 +10,74 @@ struct WhatsNewScreen: View {
     }
 
     private static let current: [(String, [String])] = [
+        ("3.2 — 29 November 2026", [
+            "This is the biggest round since the native app began: 36 things, grouped below by what they help with.",
+            "Nothing you wrote is changed. Everything new sits beside what was there.",
+        ]),
+        ("3.2 · When it is bad", [
+            "Press and hold the app icon on your Home Screen and choose I have a craving, and the craving page opens at once.",
+            "The same button, I have a craving, can sit in Control Center and on the Lock Screen.",
+            "While a craving is open, the Lock Screen shows a small card, A craving · so far, with a clock counting up. A tap opens the craving page.",
+            "Say “I have a craving in Big 12S” to Siri and the craving page opens.",
+            "Breathe now taps softly on your hand as you breathe in and out, and stays still while you hold. The new chip Taps on / Taps off switches it.",
+            "Twenty minutes after a craving starts, a reminder asks, “How did it end? Say it in a word when you can.” It goes away when you close the craving.",
+            "When there are three cravings or more, a quiet chart called When they come shows how many came in the morning, afternoon, evening and night. It only counts; it never judges.",
+            "Next to Ring, each person you can reach has FaceTime.",
+            "A new page, Three good things, has three short lines for today. It saves as you type, and earlier days are kept below.",
+            "Today has a new card, Three good things today, in gold, that says how many of the 3 you have written.",
+        ]),
+        ("3.2 · Reading", [
+            "Select words and choose Highlight, then one of five colours: Yellow, Green, Blue, Pink or Purple. Tap a highlight to change its colour or choose Remove highlight.",
+            "The Read tab has a new list, Highlights, with the words and the colour of each. A tap opens the page; swipe to Remove.",
+            "On an iPad held sideways, two pages show side by side, like an open book. The bottom line then says Pages 3–4 of 12.",
+            "Read aloud, at the top of the page, reads the chapter to you. You can Pause it, set the Speed to Slower or Normal, and Stop it.",
+            "When you came into the book from a step, a note, the craving page or another tab, a button at the bottom says Back to Step 4 (or Notes, Today, Search…) and takes you back there.",
+            "Text options has a new part, Page colour: Follow day and night, Paper (warm cream) or Night.",
+            "A slider at the bottom lets you jump anywhere inside the chapter.",
+            "Select words and choose Share as picture to make a card with the passage and Alcoholics Anonymous, 1939, ready to send.",
+            "At the end of a personal story, Mark as read ticks it. Ticked stories show a blue tick on the Read tab; tap the tick to take it back.",
+            "Search now looks in the book and in your own notes together: the results are in two parts, Your notes and In the book.",
+            "On an iPad, Read has three columns: the contents on the left, the page in the middle, and on the right the notes and highlights of this chapter. Columns shows or hides them.",
+        ]),
+        ("3.2 · Notes", [
+            "On an iPad, Notes has three columns too: the filters, the list, and the note itself.",
+            "Swipe a note to the right and it is Talked about (or Back on the list). Swipe it to the left and it is deleted, with Undo.",
+            "Each list now has a button, Arrange — drag to put them in order. Press the three lines at the right of a note and drag it. The top one comes first in the call, and in Copy this list.",
+            "Your spouse has a tag, filter and list of their own, in crimson, next to Sponsor, Sponsee and Meeting. On a note, Bring this up with has a new chip: My spouse.",
+        ]),
+        ("3.2 · Steps", [
+            "Step 4 has a button, Print or save as PDF. The three tables come out in their classic columns, on A4 sideways, dated today, and you see it before it goes anywhere.",
+            "Step 10 has a switch, Remind me each evening, with the time you choose.",
+            "Step 11 has two cards, In the morning and In the evening. Each shows the book’s own words, a link into the book, and a switch, Remind me in the morning or Remind me in the evening.",
+            "A question you have answered more than once shows a small clock chip, n earlier. It opens Your answers over time, every answer with its date, the newest marked latest.",
+        ]),
+        ("3.2 · Meetings and people", [
+            "A new page, Your groups, keeps the groups you go to every week: day, time, place and address.",
+            "Each group can ring a reminder before it starts: 15 minutes, 30 minutes or an hour. The meeting page says which one is next.",
+            "Each group has Directions, which opens the address in Maps, and Add to Calendar.",
+            "A new page, Service, keeps what you have taken on, such as Chair, Coffee or Key holder. It is in three parts: Now, Still to start and Earlier.",
+            "In Settings, under each person’s name and number, From Contacts fills them in from your address book.",
+        ]),
+        ("3.2 · Every day", [
+            "Settings has a new part, Reminders. You pick a time for today’s passage, for step 10 in the evening, and for step 11 in the morning and in the evening. A tap on a reminder opens its page.",
+            "Reminders are kept on the device you set them on, so your phone can ring and your iPad stay quiet.",
+            "A welcome of three screens shows once, the first time. Settings has Show the welcome again.",
+        ]),
+        ("3.2 · Your data", [
+            "Settings shows, for each device, when it last wrote, for example “iPhone last wrote 2 hours ago”.",
+            "Once a month, the first time you open the app, a readable PDF of everything you wrote is saved into the BU folder. It holds Notes, Step work, Cravings, Meetings, Check-ins, Gratitude and Service.",
+            "Make the readable PDF now makes one whenever you like. Under it, Last says when the last one was made.",
+        ]),
+        ("3.2 · iPad and ease", [
+            "On an iPad with a keyboard: ⌘N is a new note, ⌘F searches the book, ⌘1 to ⌘5 open the five tabs, and ⌘, opens Settings.",
+            "On a wide iPad, Today is wider and shows three tiles in a row.",
+            "Buttons and rows are now at least as tall as a fingertip.",
+            "Text grows with the text size you chose in your iPhone’s own settings.",
+        ]),
+        ("3.2 · Look", [
+            "The S12 on the app icon is now set in Apple’s own typeface, SF Pro.",
+            "Highlights come in five colours, and your gratitude is gold. Both are listed in How it works, under Signs in this app.",
+        ]),
         ("3.1 — 29 November 2026", [
             "Your data now lives in a folder you choose in iCloud Drive, in a file called big12s.json.",
             "Backups and the daily safety copies go in a subfolder of that folder called BU.",

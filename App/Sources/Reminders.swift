@@ -104,6 +104,8 @@ enum Links {
         case "read": if let s = parts.first { r.read(s, para: parts.count > 1 ? Int(parts[1]) : nil) }
         case "notes": r.tab = .notes; r.paths[.notes] = []
         case "gratitude": r.tab = .today; r.paths[.today] = [.gratitude]
+        case "groups": r.tab = .today; r.paths[.today] = [.meeting, .groups]
+        case "service": r.tab = .today; r.paths[.today] = [.meeting, .service]
         default: break
         }
     }

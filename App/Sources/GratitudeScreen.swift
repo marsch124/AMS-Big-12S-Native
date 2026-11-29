@@ -16,7 +16,7 @@ struct GratitudeScreen: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Three short lines about today. Small is fine.").font(.subheadline).foregroundStyle(.secondary)
+            Text("Three short lines about today. Small is fine. Saved as you write.").font(.subheadline).foregroundStyle(.secondary)
             PeopleHeading(text: "Today", color: tint)
             VStack(spacing: 0) {
                 ForEach(0..<3, id: \.self) { i in

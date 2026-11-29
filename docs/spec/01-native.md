@@ -146,3 +146,56 @@ Disclaimer, verbatim in the app: built by one person for their own use; the pass
 
 ## 15. Tests (lean)
 One small data test per rule (merge, removal, 60-day purge, backup in and out, safety copy read-back, anchor resolution); one screen test per screen finding things by identifier (`tab-*`, `tile-*`, `home-craving`, `reader-*`, `notes-*`, `open-guide`, `open-whats-new`, `version`, `import-backup`, `export-backup`). Apple's run after each push is the safety net.
+
+## 16. Version 3.2 (build 3, 29 Nov 2026)
+Targets: the app and a widget extension `Widgets` (bundle id `io.github.marsch124.amsbig12s.Widgets`, `Widgets/CravingWidgets.swift`: `CravingControl` and `CravingLiveActivity`), plus `Shared/` (`SystemCravingAttributes.swift`, `SystemCravingIntent.swift`) compiled into both. `NSSupportsLiveActivities` is on.
+
+### 16.1 When it is bad
+- Icon long-press quick action "I have a craving", type `io.github.marsch124.amsbig12s.craving` (`SystemShared`), warm and cold launch, opens `big12s://craving`.
+- Control Center / Lock Screen button (`StaticControlConfiguration`, kind = the quick-action type, label "I have a craving", symbol `lifebuoy`, coral) runs `OpenCravingIntent` (`openAppWhenRun`).
+- Siri: `SystemShortcuts` phrases "I have a craving in Big 12S" and "Open craving in Big 12S".
+- Live Activity (`CravingActivityAttributes`, state `startedAt`): "A craving · so far" with a counting timer; also in the Dynamic Island. `CravingLive.sync(store)` runs after every save: starts one for the open craving, updates it, ends it when none is open. Tap opens `big12s://craving`.
+- Breath taps: setting `breathTaps` (UserDefaults, default on); chip "Taps on" / "Taps off" (`breathe-taps`). Soft impact on "in" (0.8) and "out" (0.35); none on the holds.
+- Reminder after a craving: id `rem.craving`, 20 minutes after `startedAt`, body "How did it end? Say it in a word when you can.", route `big12s://craving`. Cancelled when no craving is open (ended or deleted).
+- "When they come" (`craving-when`, `craving-time-chart`): bar chart of the four periods Morning 06–11:59, Afternoon 12–17:59, Evening 18–21:59, Night 22–05:59; every craving with a `startedAt` counts once; shown from 3 cravings.
+- FaceTime beside Ring: `facetime://<digits>` (`craving-facetime-<phone>`).
+- Three good things: Kind `.gratitude`, row `{ id "grat-<yyyy-MM-dd>", on, lines [3 strings] }`, one row per day, saved as you type (`gratitude-line-1…3`, `gratitude-day-<on>`); route `.gratitude`, link `big12s://gratitude`. Today card "Three good things today" with "n of 3" (`home-gratitude`), gold (0.76, 0.56, 0.08). Today is up to 1100 pt wide on a regular-width iPad, tiles min 180 pt.
+
+### 16.2 Reading
+- Kind `.highlights`, row `{ id, sectionId, paraIndex, anchor, start, length, color, createdAt }`; start/length in UTF-16 units inside the paragraph; colour `yellow|green|blue|pink|purple` (system colours). Found again by anchor like notes; one that no longer fits is left out. Selection menu: Highlight (five colours), Add note, Bookmark, Share as picture. Tapping a highlight opens a dialog "Highlight" (colours, Remove highlight). Read tab list "Highlights" (`highlight-<id>`), swipe Remove.
+- Spreads: two pages when the reading area is wider than 900 pt and wider than tall; the line reads "Pages 3–4 of 12". Slider `reader-slider` ("Jump within this chapter").
+- Read aloud (`reader-aloud`): bar "Reading aloud" / "Paused", Speed Slower / Normal (`reader-aloud-speed`), Stop (`reader-aloud-stop`).
+- Back: `Router.cameFrom` set when the book is opened from another tab; button `reader-back-to` "Back to Step 4 / Tradition n / Notes / Craving / Meeting / Today / Steps / Search / Read".
+- Setting `pageColour`: `follow` (default), `paper` (cream background, brown ink), `night`; in Text options › Page colour (`page-colour`).
+- Share as picture: card with the passage (cut at a word, 600 characters) and "Alcoholics Anonymous, 1939"; `ShareLink` "Share picture" (`share-card`, `share-card-share`, `share-card-cancel`).
+- Setting `storiesRead`: list of section ids. Contents row tick (`story-read-<id>`, 44 pt, blue when read) and end-of-story button "Mark as read" / "Marked as read" (`reader-mark-read`).
+- Search tab: field "Search the book and your notes"; sections "Your notes" (`search-note-<id>`) and "In the book"; `search-empty`.
+- iPad columns (`reader-columns`, "Columns" / "Hide columns"): contents | page | "Notes in this chapter" and "Highlights in this chapter" (`reader-side-section-…`, `reader-side-note-…`, `reader-side-highlight-…`).
+
+### 16.3 Notes
+- iPad: filters | list (`notes-row-<id>`) | note (`notes-detail`, "Choose a note").
+- Swipe right "Talked about" / "Back on the list" (`note-swipe-done-<id>`), left "Delete" (`note-swipe-delete-<id>`) with Undo.
+- Arrange (`notes-arrange`, `<prefix>-arrange`): "Arrange — drag to put them in order"; sheet with drag handles (`arrange-row-<id>`), Cancel (`arrange-cancel`), Save (`arrange-save`). Note field `talkOrder` (number); numbered notes first, lowest first; unnumbered follow, newest first; applies to the list and to "Copy this list".
+- Tags: `sponsor`, `sponsee`, `spouse`, `meeting`. Filter "Spouse"; chip "My spouse" (`note-tag-spouse`); list "To talk about with my spouse"; crimson (0.78, 0.16, 0.36).
+
+### 16.4 Steps
+- Step 4: "Print or save as PDF" (`StepsPrintButton`): the three tables in classic columns, A4 sideways, dated, previewed before sharing.
+- Step 10: "Remind me each evening", reminder `rem.step10`, default 21:00, route `big12s://step/step10`.
+- Step 11: cards "In the morning" / "In the evening" with the book's own paragraphs by reference (ch06 anchors), a link "<place> ›", and switches "Remind me in the morning" / "Remind me in the evening" (`rem.step11.morning` 07:00, `rem.step11.evening` 21:30, route `big12s://step/step11`; ids `step11-morning-text`, `step11-evening-text`).
+- Answers timeline: chip "n earlier" with a clock (`steps-earlier-<questionId>`) opens "Your answers over time" (newest first, "· latest", Done `steps-timeline-done`); the answer page shows "Edited <date>".
+
+### 16.5 Meetings and people
+- Kind `.groups`, row `{ id, name, weekday 1–7 (1 = Sunday), time "HH:mm", place, address, remindBefore 0/15/30/60, notes }`. Screen "Your groups" ("A group" / "This group"); line "Next: <name> <weekday> <time>" on the meeting page. Weekly reminder id `rem.group.<id>`, at start minus `remindBefore` (rolls back across midnight and the week), body "<name> starts in 15 minutes." / "…in an hour.", route `big12s://meeting`, this device only. Buttons "Directions" (`group-directions-<id>`, Maps from `address`) and "Add to Calendar" (`group-calendar-<id>`).
+- Kind `.service`, row `{ id, what, group, from "yyyy-MM-dd", until?, notes }`; parts Now, Still to start, Earlier; suggestions Chair, Coffee, Key holder, Greeter, Secretary.
+- Settings: "From Contacts" under each person's fields fills name and number.
+
+### 16.6 Every day, your data, ease
+- Settings › Reminders (`RemindersSection`: `rem.passage` 07:30, `rem.step11.morning`, `rem.step11.evening`, `rem.step10`); on/time kept per device in UserDefaults as `<id>.on` and `<id>.time`; a tap opens the route. Links: `big12s://craving | today | step/<id> | tradition/<id> | meeting | read/<sectionId>/<para> | notes | gratitude`.
+- Settings "<device> last wrote" from `data.devices` (`last-wrote-<name>`).
+- Monthly PDF: `Big 12S — <Month yyyy>.pdf` in BU (Safety copies when no folder is chosen), made on the first open of a new month when a folder is chosen (`monthlyPdfMonth`; last-made date `monthlyPdfLast`, UserDefaults); sections Notes, Step work, Cravings, Meetings, Check-ins, Gratitude, Service. "Make the readable PDF now" (`make-monthly-pdf`), "Last: <date>" (`monthly-pdf-last`).
+- Welcome: three screens (Big 12S · If it is bad · Your data stays yours), Skip / Next / Start; setting `welcomeSeen` (UserDefaults); "Show the welcome again" (`show-welcome`).
+- iPad keys: ⌘N New note, ⌘1–⌘5 the five tabs, ⌘F Search the book, ⌘, Settings.
+- Ease: tap targets at least 44 pt; reading text uses text styles and grows with the iPhone's text size. Icon: "S12" in SF Pro Bold.
+
+### 16.7 Help screens
+New How it works part "Reminders" (`guide-reminders`). Signs added: gold, spouse pill, highlight colours, blue tick and empty circle on stories, swipe right and left on a note, Arrange handles, the Live Activity, the clock on "n earlier".
