@@ -63,7 +63,7 @@ struct GuideScreen: View {
             "Or reach somebody: ring, say something to them, or write down what is going on for your sponsor.",
             "At the bottom are the ones before this, and if one ended in a drink, the three days are offered once.",
         ]),
-        Part(id: "reading", title: "Reading", color: Theme.read, lines: [
+        Part(id: "reader", title: "Reading", color: Theme.read, lines: [
             "Swipe to turn the pages of the 1939 book; the Read tab lists the chapters and your bookmarks.",
             "Select words, then choose Add note or Bookmark.",
             "A small orange mark in the margin means that paragraph has a note; tap it to open it.",
@@ -86,7 +86,7 @@ struct GuideScreen: View {
             "Each is named by its topic and starts from the 1939 sentence it grew from; its own wording is not printed here.",
             "Write down where a Tradition held, or did not, because both are worth keeping.",
         ]),
-        Part(id: "meetings", title: "Meetings", color: Theme.meeting, lines: [
+        Part(id: "meeting", title: "Meetings", color: Theme.meeting, lines: [
             "Before you go, To bring up lists what you have marked for a meeting.",
             "Were you there? records the day, where, whether you shared, and anything worth keeping.",
             "Copy these out turns where you have been into plain text.",
