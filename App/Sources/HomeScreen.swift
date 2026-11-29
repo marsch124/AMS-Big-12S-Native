@@ -36,8 +36,8 @@ struct HomeScreen: View {
                     tile("I'm going to a meeting", sub: nil, "person.3", Theme.meeting, id: "meeting") { router.open(.meeting) }
                     tile("I'm meeting my sponsor", sub: name("sponsorName"), "person", Theme.sponsor, id: "sponsor") { router.open(.checkin("sponsor")) }
                     tile("I'm meeting my sponsee", sub: name("sponseeName"), "person.badge.plus", Theme.sponsee, id: "sponsee") { router.open(.checkin("sponsee")) }
-                    tile("I want to say something to someone", sub: nil, "text.bubble", Theme.spouse, id: "message") { router.open(.message(nil)) }
-                    tile("I want to write something down", sub: nil, "square.and.pencil", Theme.write, id: "write") { writing = true }
+                    tile("I want to say something to someone", sub: nil, "text.bubble", Theme.message, id: "message") { router.open(.message(nil)) }
+                    tile("I want to write something down", sub: nil, "square.and.pencil", Theme.notes, id: "write") { writing = true }
                 }
             }
             .padding(.horizontal, 16).padding(.bottom, 24)

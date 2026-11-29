@@ -96,7 +96,7 @@ struct GuideScreen: View {
             "Each has its own questions, and your answers are saved as you go.",
             "To bring up lists what is waiting for them, and Copy this page out makes it text for before or after the call.",
         ]),
-        Part(id: "message", title: "Saying something", color: Theme.spouse, lines: [
+        Part(id: "message", title: "Saying something", color: Theme.message, lines: [
             "Choose who it is for, then write it, or speak it with your keyboard’s microphone.",
             "The app sends nothing itself: you send it by text, by sharing, or by copying it.",
             "What you have sent is kept below, edged in that person’s colour.",
@@ -137,7 +137,8 @@ struct GuideScreen: View {
         ("People", [
             Sign(mark: .dot(Theme.sponsor), meaning: "Purple is your sponsor, everywhere."),
             Sign(mark: .dot(Theme.sponsee), meaning: "Amber is your sponsee, everywhere."),
-            Sign(mark: .dot(Theme.spouse), meaning: "Pink is your spouse, everywhere."),
+            Sign(mark: .dot(Theme.spouse), meaning: "Crimson is your spouse, everywhere."),
+            Sign(mark: .dot(Theme.message), meaning: "Pink is saying something to someone."),
             Sign(mark: .pill("Sponsor", Theme.sponsor), meaning: "A tag on a note says who it is kept for. Sponsor, Sponsee or Meeting."),
             Sign(mark: .bar(Theme.sponsor), meaning: "A coloured edge on a note, or on a sent message, is that person’s colour."),
         ]),

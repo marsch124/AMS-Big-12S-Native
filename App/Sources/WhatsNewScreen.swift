@@ -23,7 +23,7 @@ struct WhatsNewScreen: View {
         ]),
         ("The front page", [
             "Colour tiles. I have a craving is one row of its own at the top, in coral. Under it: Continue reading, today’s passage, and six tiles — I want to read, I’m going to a meeting, I’m meeting my sponsor, I’m meeting my sponsee, I want to say something to someone, I want to write something down.",
-            "Each part has its own colour, and each person has one: sponsor purple, sponsee amber, spouse pink. The same colour follows them everywhere.",
+            "Each part has its own colour, and each person has one: sponsor purple, sponsee amber, spouse crimson. The same colour follows them everywhere.",
             "The tiles that name a person show the name you gave them in Settings. “Going on now” shows on the craving row while one is open.",
             "Five tabs along the bottom: Today, Read, Steps, Notes, Search. On the iPad they can sit in a sidebar.",
         ]),

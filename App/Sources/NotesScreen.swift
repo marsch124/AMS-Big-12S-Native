@@ -194,7 +194,7 @@ struct NoteCard: View {
                     if !quote.isEmpty { Text(quote).font(Theme.bookFont(size: 14, serif: true)).italic().foregroundStyle(.secondary) }
                     Text(note.s("body")).font(.body).foregroundStyle(done ? .secondary : .primary)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(Notes.date(note.sOpt("updatedAt") ?? note.s("createdAt"))).font(.caption).foregroundStyle(.tertiary)
+                    Text(Notes.date(note.sOpt("updatedAt") ?? note.s("createdAt"))).font(.caption).foregroundStyle(.secondary)
                     if done { Text("Talked about \(Notes.date(note.s("discussedAt")))").font(.caption).foregroundStyle(.secondary) }
                     if Notes.isOrphan(note) {
                         Text("The passage this note pointed at is no longer in the text.").font(.caption).foregroundStyle(.orange)

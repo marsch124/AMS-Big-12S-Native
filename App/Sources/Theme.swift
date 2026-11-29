@@ -13,11 +13,12 @@ enum Theme {
     static let meeting = Color.green
     static let write = Color(white: 0.48)
     static let settings = Color.gray
+    static let message = Color.pink      // saying something to someone
 
     // One colour per person (sponsor, sponsee, spouse) — the same wherever that person appears.
     static let sponsor = Color.purple
     static let sponsee = Color(red: 0.73, green: 0.46, blue: 0.09)     // amber
-    static let spouse = Color.pink
+    static let spouse = Color(red: 0.78, green: 0.16, blue: 0.36)     // crimson
 
     static func person(_ who: String) -> Color {
         switch who { case "sponsee": return sponsee; case "spouse": return spouse; default: return sponsor }
