@@ -17,6 +17,9 @@ enum Route: Hashable {
     case settings
     case guide
     case whatsNew
+    case gratitude                // 3.2: three short lines a day
+    case groups                   // 3.2: your regular groups
+    case service                  // 3.2: service commitments
 }
 
 enum TabID: String, Hashable { case today, read, steps, notes, search }
@@ -35,8 +38,12 @@ final class Router: ObservableObject {
     /// Opens a page on top of the current tab.
     func open(_ r: Route) { paths[tab, default: []].append(r) }
 
+    /// Where you were when the app took you into the book (a step, a note …) — the reader's "Back" button returns there.
+    @Published var cameFrom: (tab: TabID, path: [Route])?
+
     /// Opens the book at a place, on the Read tab.
     func read(_ sectionId: String, para: Int? = nil) {
+        cameFrom = tab == .read ? nil : (tab, paths[tab] ?? [])
         tab = .read
         paths[.read] = [.reader(sectionId: sectionId, para: para)]
     }
@@ -80,6 +87,7 @@ struct RootView: View {
             if p == .background { store.saveNow() }
         }
         .onAppear { PictureArgs.apply(router) }
+        .onOpenURL { Links.open($0) }
     }
 
     private func stack<C: View>(_ tab: TabID, @ViewBuilder _ root: () -> C) -> some View {
@@ -106,6 +114,9 @@ struct RootView: View {
         case .settings: SettingsScreen()
         case .guide: GuideScreen()
         case .whatsNew: WhatsNewScreen()
+        case .gratitude: GratitudeScreen()
+        case .groups: GroupsScreen()
+        case .service: ServiceScreen()
         }
     }
 }

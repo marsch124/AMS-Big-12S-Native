@@ -19,6 +19,8 @@ struct SettingsScreen: View {
                     .accessibilityIdentifier("open-whats-new")
             }
 
+            RemindersSection()
+
             Section("Reading") {
                 Picker("Typeface", selection: Binding(get: { store.text("typeface") == "sans" ? "sans" : "serif" }, set: { store.set("typeface", $0) })) {
                     Text("Book").tag("serif"); Text("Plain").tag("sans")
@@ -66,6 +68,10 @@ struct SettingsScreen: View {
             }
 
             Section {
+                ForEach(store.data.devices.sorted { $0.key < $1.key }, id: \.key) { name, ms in
+                    LabeledContent("\(name) last wrote", value: Date(timeIntervalSince1970: ms / 1000).formatted(.relative(presentation: .named)))
+                        .accessibilityIdentifier("last-wrote-\(name)")
+                }
                 LabeledContent("Kept in", value: store.syncPlace)
                 LabeledContent("iCloud", value: store.cloudState)
                 Button(store.syncing ? "Syncing…" : "Sync now") { store.syncNow() }.disabled(store.syncing)
@@ -166,7 +172,8 @@ enum Settings {
     static func label(_ k: Kind, _ n: Int) -> String {
         let one: [Kind: (String, String)] = [.notes: ("note", "notes"), .bookmarks: ("bookmark", "bookmarks"), .inventory: ("step work row", "step work rows"),
                                               .cravings: ("craving", "cravings"), .meetings: ("meeting", "meetings"), .checkins: ("check-in", "check-ins"),
-                                              .breaks: ("break", "breaks"), .messages: ("message", "messages"), .tradlog: ("Tradition entry", "Tradition entries")]
+                                              .breaks: ("break", "breaks"), .messages: ("message", "messages"), .tradlog: ("Tradition entry", "Tradition entries"),
+                                              .gratitude: ("gratitude line", "gratitude lines"), .groups: ("regular group", "regular groups"), .service: ("service commitment", "service commitments"), .highlights: ("highlight", "highlights")]
         return n == 1 ? one[k]!.0 : one[k]!.1
     }
 }

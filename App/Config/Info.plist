@@ -20,6 +20,17 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>io.github.marsch124.amsbig12s</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>big12s</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -30,7 +41,16 @@
 	<array>
 		<string>tel</string>
 		<string>sms</string>
+		<string>facetime</string>
+		<string>facetime-audio</string>
+		<string>maps</string>
 	</array>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>To add a meeting to your calendar when you ask.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Only to pick your sponsor, sponsee or spouse — nothing else is read.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSUbiquitousContainers</key>
 	<dict>
 		<key>iCloud.io.github.marsch124.amsbig12s</key>

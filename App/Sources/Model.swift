@@ -3,6 +3,8 @@ import Foundation
 /// The lists of rows the app keeps. The raw values are the web app's store names (and its backup keys).
 enum Kind: String, CaseIterable, Codable {
     case notes, bookmarks, inventory, cravings, meetings, checkins, breaks, messages, tradlog
+    // New in 3.2 (native only; the web app ignores them): gratitude lines, regular groups, service commitments.
+    case gratitude, groups, service, highlights
 }
 
 /// Everything that is yours, in one file in iCloud Drive (`big12s.json`).
@@ -21,10 +23,12 @@ struct BigData: Codable, Equatable {
     var stepPrefs = Rec()
     /// The days the app was opened (yyyy-MM-dd), ascending.
     var visits: [String] = []
+    /// When each device last wrote the file: device name → ms (Settings shows it).
+    var devices: [String: Double] = [:]
     /// Anything a later version wrote at the top level, kept as it was.
     var extra: [String: JV] = [:]
 
-    enum CodingKeys: String, CodingKey, CaseIterable { case format, savedAt, lists, removed, settings, position, stepPrefs, visits }
+    enum CodingKeys: String, CodingKey, CaseIterable { case format, savedAt, lists, removed, settings, position, stepPrefs, visits, devices }
 
     init() {}
     init(from decoder: Decoder) throws {
@@ -37,6 +41,7 @@ struct BigData: Codable, Equatable {
         position = (try? c.decode(Rec.self, forKey: .position)) ?? Rec()
         stepPrefs = (try? c.decode(Rec.self, forKey: .stepPrefs)) ?? Rec()
         visits = (try? c.decode([String].self, forKey: .visits)) ?? []
+        devices = (try? c.decode([String: Double].self, forKey: .devices)) ?? [:]
         let all = (try? decoder.singleValueContainer().decode([String: JV].self)) ?? [:]
         let known = Set(CodingKeys.allCases.map(\.rawValue))
         extra = all.filter { !known.contains($0.key) }
@@ -51,6 +56,7 @@ struct BigData: Codable, Equatable {
         try c.encode(position, forKey: .position)
         try c.encode(stepPrefs, forKey: .stepPrefs)
         try c.encode(visits, forKey: .visits)
+        try c.encode(devices, forKey: .devices)
         if !extra.isEmpty {
             var x = encoder.container(keyedBy: AnyKey.self)
             for (k, v) in extra { try x.encode(v, forKey: AnyKey(k)) }
@@ -90,6 +96,7 @@ struct BigData: Codable, Equatable {
         out.position = newer(a.position, b.position)
         out.stepPrefs = newer(a.stepPrefs, b.stepPrefs)
         out.visits = Array(Set(a.visits).union(b.visits)).sorted()
+        out.devices = a.devices.merging(b.devices) { max($0, $1) }
         out.extra = b.extra.merging(a.extra) { x, _ in x }
         out.format = max(a.format, b.format)
         out.savedAt = max(a.savedAt, b.savedAt)

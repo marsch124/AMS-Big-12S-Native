@@ -215,6 +215,7 @@ final class Store: ObservableObject {
     func saveNow(merge: Bool = true) {
         saveWork?.cancel()
         data.savedAt = nowMs()
+        data.devices[Store.deviceName] = data.savedAt
         var toWrite = data
         var err: NSError?
         var problem: String?
@@ -238,6 +239,7 @@ final class Store: ObservableObject {
         if saveProblem != problem { saveProblem = problem }
         dailySafetyCopy()
         refreshCloudState()
+        CravingLive.sync(self)
     }
 
     // MARK: Safety copies — each one read back before it counts
@@ -338,7 +340,10 @@ final class Store: ObservableObject {
         if let text { showToast(text) { [weak self] in self?.save(kind, was) } }
     }
 
-    static let prefix: [Kind: String] = [.notes: "note", .bookmarks: "bm", .inventory: "inv", .cravings: "crav",
+    /// "iPhone" / "iPad" — what Settings calls this device in "last written".
+    static var deviceName: String { UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone" }
+
+    static let prefix: [Kind: String] = [.gratitude: "grat", .groups: "grp", .service: "svc", .highlights: "hl", .notes: "note", .bookmarks: "bm", .inventory: "inv", .cravings: "crav",
                                          .meetings: "meet", .checkins: "chk", .breaks: "brk", .messages: "msg", .tradlog: "tlog"]
 
     // MARK: Settings (shared between devices, the web app's keys)
