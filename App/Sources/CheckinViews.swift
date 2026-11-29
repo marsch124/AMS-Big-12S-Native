@@ -32,15 +32,8 @@ struct CheckinScreen: View {
             .id(viewing)
 
             PeopleHeading(text: "To bring up", color: tint)
-            ForEach(waiting) { n in NoteCard(note: n) { editingNote = n } }
-            if waiting.isEmpty { Text(spec.empty).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("checkin-raise-empty") }
-            HStack(spacing: 10) {
-                Button("Write one down") { writing = true }.buttonStyle(.bordered).tint(tint).accessibilityIdentifier("checkin-write")
-                if !waiting.isEmpty {
-                    Button("Copy this list") { copyOut(Notes.talkList(waiting, tag: who), said: "List copied") }
-                        .buttonStyle(.bordered).tint(tint).accessibilityIdentifier("checkin-copy")
-                }
-            }
+            NotesWaitingList(tag: who, waiting: waiting, empty: Text(spec.empty), tint: tint, idPrefix: "checkin",
+                             edit: { editingNote = $0 }, write: { writing = true })
             Button("Copy this page out") { copying = true }.buttonStyle(.bordered).tint(tint).frame(maxWidth: .infinity).accessibilityIdentifier("checkin-share")
 
             PeopleHeading(text: "Before today", color: tint)
