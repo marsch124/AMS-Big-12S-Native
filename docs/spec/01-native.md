@@ -1,0 +1,139 @@
+# AMS Big 12S native 3.0 — written specification
+
+Native SwiftUI rebuild of the web app (v2.43). iPhone and iPad, iOS 18+, bundle `io.github.marsch124.amsbig12s`, version 3.0 (build 1 at first). Tone, in everything: a recovery app. Nothing scolds, nothing congratulates, no streaks or scores. The app sends nothing by itself.
+
+Parts specified elsewhere (read them with this file):
+- `docs/spec/lane-steps.md` — the Steps list, the step page, questions, the ten kinds of step work, the Traditions list and page, the Traditions log, copying a step out.
+- `docs/spec/lane-people.md` — Craving, Starting again, Before we talk, A meeting, Say something, their records, wording and helper rules.
+
+## 1. Where things live
+
+| What | Where |
+|---|---|
+| Your data | one file `big12s.json` in the app's iCloud container (`iCloud.io.github.marsch124.amsbig12s`), folder `Documents` (visible in iCloud Drive). Without iCloud: Application Support/AMSBig12S, and Settings says "This device". |
+| Safety copies | `Safety copies/` next to it |
+| The book, steps, Traditions, daily passages | read-only JSON in the app: `book.json`, `steps.json`, `traditions.json`, `daily.json` (Resources/Data) |
+| Code | GitHub, `marsch124/AMS-Big-12S-Native`. Never real data in the repository. |
+
+No account, no server. Entitlements: iCloud Documents (container and ubiquity identifiers above).
+
+## 2. The data file
+
+`BigData` (format 1), written as pretty, key-sorted JSON:
+
+- `format` (Int, 1), `savedAt` (ms)
+- `lists`: nine lists named as the web app's stores: `notes`, `bookmarks`, `inventory`, `cravings`, `meetings`, `checkins`, `breaks`, `messages`, `tradlog`. Each row is kept as JSON (the web app's own fields, nothing dropped) plus `_mt`.
+- `removed`: `"kind/id"` → ms
+- `settings`, `position`, `stepPrefs`: one record each, each with its own `_mt`
+- `visits`: ascending `yyyy-MM-dd` days the app was opened
+- anything else at the top level written by a later version is kept as it was (`extra`)
+
+A file with `format` above 1 is never written; Settings tells the user to update the app, and no safety copy is made from it.
+
+### 2.1 Rows and ids
+- ids: `prefix-<time base36>-<random base36>`; prefixes `note`, `bm`, `inv`, `crav`, `meet`, `chk`, `brk`, `msg`, `tlog` (web prefixes where the web app has them).
+- Timestamps in rows: ISO-8601 UTC with milliseconds (`2026-11-29T15:04:05.123Z`). `on` fields are local days `yyyy-MM-dd`. Day numbers are whole local days (a clock change cannot move them).
+- A row's change time (`changedMs`): `_mt` when present, else the first parseable of `updatedAt`, `createdAt`, `sentAt`, `startedAt` (web rows), else 0.
+- Saving a row stamps `_mt`, sets `createdAt` if empty, and `updatedAt` (not on messages or bookmarks; on notes only if the note already has one — a new note's `updatedAt` is set by the editor). Saving clears any removal of that id.
+
+### 2.2 Merge, row by row
+Two copies (this device and the file, an iCloud conflict copy, a safety copy, a backup) become one:
+- every row from both; for a row both have, the one with the later change time;
+- `removed` joined, the later time per key; a removal wins over changes made before it, and a row changed after its removal is back;
+- `settings`, `position` and `stepPrefs`: the whole record of the newer side (an empty side loses);
+- `visits`: union; `format` and `savedAt`: the larger.
+
+Every write merges with what is on disk first (file-coordinated, `forMerging`), so two devices never overwrite each other. A file on disk that cannot be read is never written over blind: it is copied into Safety copies as `Could not read <stamp>.json` first.
+
+### 2.3 Removals
+Removing a row writes `removed["kind/id"] = now`. The toast offers Undo, which saves the row back as it was. Removals older than 60 days are forgotten, at load, together with the row they covered.
+
+### 2.4 Saving and syncing
+- Changes are saved after 0.4 s of quiet, immediately when the app goes to the background.
+- On return to the app (and Settings › Sync now): ask iCloud for the newest version (waits up to ten seconds), merge it in, write back.
+- A watcher (file presenter plus an iCloud query) reloads when another device writes.
+- Two devices writing at the same moment: iCloud's conflict versions are merged in and marked resolved.
+- Settings shows where the data is kept and an iCloud state: Up to date, Uploading…, Downloading…, Waiting to upload, A newer version is waiting in iCloud, Upload failed / Download failed with the reason. A failed save shows a toast and stays visible.
+- A screen-test run (`-uiTesting`) uses a fresh temporary folder, never iCloud.
+
+## 3. Safety copies
+- One `Daily yyyy-MM-dd.json` the first time something is saved on a day. The last 30 dailies are kept; others (`Before import …`, `Before restoring …`, `Could not read …`) are kept until removed.
+- Each copy is read back and must decode with the same number of rows as what was written; otherwise it is deleted and does not count.
+- Settings lists the ten newest with their entry counts. Put it back = merge it into what is here after making a `Before restoring` copy; nothing written since is lost.
+
+## 4. The web app's backup, both ways
+- Shape (schema 1): `{ app: "AMS Big 12S", schema: 1, appVersion, exportedAt, includesBookText: false, settings, position, stepPrefs, notes, bookmarks, inventory, cravings, meetings, checkins, breaks, messages, tradlog, visits }`. `_mt` is left out of rows on the way out.
+- In: refused with a plain sentence when the file is not JSON, is not `AMS Big 12S`, or has `schema` above 1. A `Before import` safety copy is made first. Then rows are merged (newer wins per id), the place only fills an empty one, visits are joined. Settings from the backup fill every key this device has not set itself; `theme` is dropped (the app follows day and night). `stepPrefs.hidden` and `.custom` are joined, never fewer than either side had. The result line lists the counts.
+- Out (Create backup): file name `ams-big-12s-backup-<yyyy-MM-dd>.json`, settings with defaults filled in, step prefs with `hidden` and `custom` present.
+- The footer warns that step work can be personal.
+
+## 5. Settings keys (shared between devices; the web app's own names)
+`theme` (web only, ignored), `fontSize` 19 (14–30), `lineHeight` 1.65 (1.45 Tight, 1.65 Normal, 1.9 Airy), `typeface` `serif` or `sans` (Book / Plain), `keepAwake` false, `breathSound` true, `sponsorName` `sponsorPhone` `sponseeName` `sponseePhone` `spouseName` `spousePhone` (empty), `soberSince` (`yyyy-MM-dd` or empty), `sponsorRules` (No white flour, No alcohol, No white sugar, No substances that trigger), `sponseeRules` (empty), `helpsList` (Tapping, A workout, Meditation). An empty list is a choice and is kept. Other keys are kept untouched.
+
+Day count: first day inclusive, "Today is day N", cleared with "Clear the first day"; no day set means no count anywhere.
+
+## 6. Navigation and routes
+Tabs (sidebar-adaptable on iPad): Today, Read, Steps, Notes, Search. Each tab keeps its own stack. `Route`: `reader(sectionId, para)`, `contents`, `step(id)`, `traditions`, `tradition(id)`, `craving`, `bounce`, `meeting`, `checkin(who)`, `message(who?)`, `notes(filter?)`, `note(id)`, `settings`, `guide`, `whatsNew`. Opening the book at a place switches to Read with that place on top of its stack. Settings is reached from the gear on Today; How it works and What's new are its first two rows. Test and picture launch options: `-tab <today|read|steps|notes|search>`, `-open <craving|bounce|meeting|settings|guide|whatsNew|traditions|message|reader|stepNN|tradNN|checkin-who>`, `-sample`.
+
+## 7. Today
+Date line, then top to bottom: the craving row (coral, full width; says "Going on now" while one is open), Continue reading (chapter and percent, tap to resume), Today's passage (picked by local day number from `daily.json`, the same all day, with a button to read it in place), and "What brings you here" — six colour tiles: I want to read (shows the chapter you are in), I'm going to a meeting, I'm meeting my sponsor, I'm meeting my sponsee (the two show the names set in Settings), I want to say something to someone, I want to write something down (opens the note editor). Content is at most 700 pt wide. Each time the app opens a day, that day is added to `visits`.
+
+Colours (`Theme`): Today indigo, Read blue, Steps purple, Traditions brown, Notes orange, Meeting green, Craving coral (0.85, 0.35, 0.19), Write grey, Settings grey; sponsor purple, sponsee amber (0.73, 0.46, 0.09), spouse pink. Apple system colours so they read by day and night. No teal anywhere.
+
+## 8. Read
+### 8.1 Contents (Read tab)
+Title, edition, Continue reading, Bookmarks (newest first; swipe to remove with Undo; each shows its chapter and the first words), then four groups: Before the chapters, The chapters (numbered), The personal stories, After. A chapter with notes shows an orange note count.
+
+### 8.2 The reader
+- Layout: the whole chapter is typeset with TextKit and cut into pages, one page-sized box after another. Page box: width = min(screen, 680) − 2 × 22, height = screen height − 70. Paragraph spacing 0.7 × text size, line height multiplier = max(1.2, spacing) × 0.9, title 1.45 × size bold, "Chapter N" line above chapter titles.
+- Pages are swiped (page style, no dots). The last page is followed by an end page: "End of <chapter>", a full-colour "Next: <chapter>" button and "Contents".
+- Layout is rebuilt on the same paragraph when the size changes (rotation, iPad split), when the day/night setting changes, and after Text options, a note or the notes sheet closes.
+- Bottom line: "Page N of M" and the percentage through the chapter (by first paragraph on the page; 100 on the end page).
+- Place: saved when the page changes as `position {sectionId, paraIndex, ratio, updatedAt, _mt}` (first paragraph on the page). Opening at a paragraph goes to the page that holds it and lights that paragraph in yellow (35 %) for 2.2 s.
+- Select words → menu: Add note, Bookmark, then the system actions. Both act on the paragraph the selection starts in.
+- Bookmark button (top): filled when any bookmark sits in a paragraph on this page; tap sets or removes one at the page's first paragraph. Bookmark row: `sectionId`, `paraIndex`, `anchor`, `createdAt`.
+- Note mark: a small orange `note.text` symbol before the first word of a paragraph that has a note; tap opens "Notes here" (the paragraph's first words, its notes, Add note, Done).
+- Text options (button top right): Size stepper (14–30), Spacing (Tight / Normal / Airy), Typeface (Book / Plain), a Preview made from a real passage. Done.
+
+### 8.3 Finding a place again
+A reference is `{sectionId, anchor, paraIndex}`: the paragraph whose flattened text (lower case, curly quotes and dashes made straight, white space joined) starts with the flattened anchor — the stored index is tried first as a hint, then the first match. No match: nothing is guessed; the note is shown as an orphan ("The passage this note pointed at is no longer in the text."). The anchor is the first 80 characters of the paragraph.
+
+### 8.4 Search
+Own tab. Two letters or more; case, quotes and dashes ignored; every paragraph that holds the words, in book order, at most 300 ("300 or more places"); grouped by chapter; a snippet of about 90 characters before and 140 after, the words marked in yellow. A tap opens the page at that paragraph.
+
+## 9. Notes
+- A note: `body`, `tag` (`sponsor`, `sponsee`, `meeting` or empty), `sectionId`/`paraIndex`/`anchor` (on a page), `stepId` (+ `questionId` for an answer), `traditionId`, `discussedAt`, `createdAt`, `updatedAt`. Loose = none of section, step, Tradition.
+- Filters: All, Sponsor, Sponsee, Meeting, Steps, Reflections (loose notes). Counts: waiting (not yet talked about) for the three people; all step notes; all loose notes. Search box finds words in the note or its chapter title. What has been talked about sinks below what has not; newest first inside each half.
+- Card: place line, tag pill, first words of the passage (italic serif), the note, date, "Talked about <date>", orphan warning; coloured 3 pt edge by tag. Buttons: Mark as talked about / Talked about (toast "Ticked off" / "Back on the list"), Edit.
+- Editor: Cancel / Save note, "Bring this up with" chips (My sponsor, My sponsee, A meeting; tap again to clear), Delete with Undo toast.
+- "To talk about with my sponsor" text (also "…sponsee", "To bring up at a meeting"): a bullet per note and, under it, the chapter and the first 14 words of its passage.
+- Empty states say how to add one.
+
+## 10. Reading-only data
+Steps, Traditions: `lane-steps.md`. The Traditions' own wording is never in the app.
+
+## 11. Craving, Starting again, Before we talk, A meeting, Say something
+`lane-people.md`. In the native app the person colours are sponsor purple, sponsee amber, spouse pink (the web's green sponsee became amber). The three people-screens take the colour of the person; Craving and Starting again take coral; Meeting takes green. Breath tones are generated (sine, ramped, never switched), follow the silent switch, and can be turned off with Sound on/off. Wording about "stays on this device" is kept as written in the spec; the data is in the user's iCloud and Settings says so.
+
+## 12. Settings screen
+Top to bottom: How it works, What's new · Reading (typeface, text size, line spacing, keep screen awake) · Counting the days · People you can ring · Rules (with my sponsor, with my sponsee; one to a line; `**bold**` and `*italics*`) · What else helps · Your data (kept in, iCloud state, Sync now) · Backup and restore · Safety copies · Disclaimer · About (version and build, the book and its source). Edit pages for lists have Cancel and Save.
+
+Disclaimer, verbatim in the app: built by one person for their own use; the passages are from *Alcoholics Anonymous*, first edition, 1939; the rest is one member's experience and not A.A. material; not medical advice; not affiliated with A.A. World Services, Inc. The Dover edition omits the original Appendix, so the footnote at the end of A Vision For You points to a page that is not here.
+
+## 13. How it works and What's new
+- `GuideScreen`: "Start here" line, then one section per part (Today, Craving, Reading, Notes, Steps, Traditions, Meetings, Before we talk, Saying something, Starting again, Settings & your data): a picture slot and 2–4 one-sentence lines. Last section "Signs in this app": every mark and colour that means something. Update it in the same release as any mark that changes.
+- `GuidePicture(name:)` shows asset `guide-<part>` (day and night variants in the asset catalog; invented values) and shows nothing when the image is missing; a tap shows it full screen.
+- `WhatsNewScreen`: newest first. 3.0 is written out in full; every web version (2.43 down to 1.0) is kept in 1–3 lines.
+
+## 14. Rules that must hold
+1. A mark or colour means one thing in the whole app.
+2. A removal is never lost to an older change; a newer change is never lost to a removal.
+3. Nothing is written over a file the app cannot read.
+4. Every safety copy is read back before it counts.
+5. Real data never goes into the repository; screenshots and tests use invented values.
+6. Every page where something changes has Cancel and Save (or Done); the main button is full colour.
+7. The 1939 text is shown as shipped; the Traditions' wording is never shown.
+8. Day and night follow the device. No look themes.
+
+## 15. Tests (lean)
+One small data test per rule (merge, removal, 60-day purge, backup in and out, safety copy read-back, anchor resolution); one screen test per screen finding things by identifier (`tab-*`, `tile-*`, `home-craving`, `reader-*`, `notes-*`, `open-guide`, `open-whats-new`, `version`, `import-backup`, `export-backup`). Apple's run after each push is the safety net.
