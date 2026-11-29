@@ -29,6 +29,8 @@ enum TabID: String, Hashable { case today, read, steps, notes, search }
 final class Router: ObservableObject {
     static let shared = Router()
     @Published var tab: TabID = .today
+    /// ⌘N: the note editor, from anywhere.
+    @Published var composing = false
     @Published var paths: [TabID: [Route]] = [.today: [], .read: [], .steps: [], .notes: [], .search: []]
 
     func path(_ tab: TabID) -> Binding<[Route]> {
@@ -55,6 +57,8 @@ struct RootView: View {
     @EnvironmentObject var store: Store
     @StateObject private var router = Router.shared
     @Environment(\.scenePhase) private var phase
+    @AppStorage(Onboarding.seenKey) private var welcomeSeen = false
+    @State private var welcome = false
 
     var body: some View {
         TabView(selection: $router.tab) {
@@ -83,10 +87,17 @@ struct RootView: View {
         .environmentObject(router)
         .overlay(alignment: .bottom) { ToastView() }
         .onChange(of: phase) { _, p in
-            if p == .active { store.recordVisit(); if !store.isTestRun { store.syncNow() } }
+            if p == .active { store.recordVisit(); if !store.isTestRun { store.syncNow(); Monthly.runIfDue(store) } }
             if p == .background { store.saveNow() }
         }
-        .onAppear { PictureArgs.apply(router) }
+        .sheet(isPresented: $router.composing) { NoteEditor(note: nil).environmentObject(store) }
+        .fullScreenCover(isPresented: $welcome) { WelcomeView().environmentObject(store) }
+        .onChange(of: welcomeSeen) { _, seen in if !seen { welcome = Onboarding.shouldShow(seen: false, isTestRun: false) } }
+        .onAppear {
+            PictureArgs.apply(router)
+            welcome = Onboarding.shouldShow(seen: welcomeSeen, isTestRun: store.isTestRun)
+            Task { try? await Task.sleep(nanoseconds: 1_500_000_000); Monthly.runIfDue(store) }
+        }
         .onOpenURL { Links.open($0) }
     }
 
