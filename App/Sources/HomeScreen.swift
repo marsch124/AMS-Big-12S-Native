@@ -8,7 +8,9 @@ struct HomeScreen: View {
     @State private var writing = false
 
     private let lib = Library.shared
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 10)]
+    @Environment(\.horizontalSizeClass) private var width
+    /// iPhone: two tiles a row. iPad: wider page, three tiles a row (sideways: up to six).
+    private var columns: [GridItem] { [GridItem(.adaptive(minimum: width == .regular ? 180 : 150), spacing: 10)] }
 
     var body: some View {
         ScrollView {
@@ -51,7 +53,7 @@ struct HomeScreen: View {
                 }
             }
             .padding(.horizontal, 16).padding(.bottom, 24)
-            .frame(maxWidth: 700)
+            .frame(maxWidth: width == .regular ? 1100 : 700)
             .frame(maxWidth: .infinity)
         }
         .background(Color(.systemGroupedBackground))
