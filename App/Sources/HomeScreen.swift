@@ -36,6 +36,7 @@ struct HomeScreen: View {
                 }
                 continueCard
                 passageCard
+                gratitudeCard
 
                 Text("What brings you here").font(.headline).padding(.top, 4)
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -98,6 +99,23 @@ struct HomeScreen: View {
             .id(Day.iso())
             .accessibilityIdentifier("home-passage")
         }
+    }
+
+    private var gratitudeCard: some View {
+        let n = CravingRules.writtenCount(store.rows(.gratitude), on: Day.iso())
+        return Button { router.open(.gratitude) } label: {
+            Card(edge: CravingRules.gratitudeColor) {
+                HStack {
+                    Label("Three good things today", systemImage: "heart.text.square")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(CravingRules.gratitudeColor)
+                    Spacer()
+                    Text("\(n) of 3").font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .buttonStyle(.plain).frame(minHeight: 44)
+        .id(store.tick)
+        .accessibilityIdentifier("home-gratitude")
     }
 
     @ViewBuilder private var continueCard: some View {

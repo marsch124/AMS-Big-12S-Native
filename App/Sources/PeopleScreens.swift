@@ -52,6 +52,7 @@ struct CravingScreen: View {
             PeopleHeading(text: "The ones before this", color: tint)
             Text(People.cravingSummaryLine(cravings)).font(.footnote).foregroundStyle(.secondary).accessibilityIdentifier("craving-summary")
             history
+            if CravingRules.showsChart(cravings) { CravingTimeChart(rows: cravings).padding(.top, 4) }
         }
         .peoplePage("Right now")
         .sheet(isPresented: $breathing) { CravingBreathSheet() }
@@ -90,6 +91,7 @@ struct CravingScreen: View {
     private func start() {
         if People.openCraving(store.rows(.cravings)) == nil {
             store.save(.cravings, Rec(["id": .str(uid("crav")), "startedAt": .str(ISO.string()), "endedAt": .null, "outcome": .null, "what": .str("")]))
+            CravingRules.scheduleReminder(start: Date())
         }
         passage = Library.shared.cravingPassage()
     }
@@ -97,6 +99,7 @@ struct CravingScreen: View {
         var r = o
         r.set("endedAt", ISO.string()); r.set("outcome", "passed")
         store.save(.cravings, r)
+        CravingRules.cancelReminder()
         store.showToast("That is one more that passed.", action: "")
         passage = Library.shared.cravingPassage()
     }
@@ -162,9 +165,15 @@ struct CravingScreen: View {
                 Divider().padding(.leading, 50)
             }
             ForEach(called, id: \.2) { c in
-                Button { if let u = URL(string: "tel:" + c.2) { openURL(u) } } label: {
-                    PeopleRow(symbol: "phone", label: "Ring \(c.0)", note: c.1, color: tint)
-                }.buttonStyle(.plain).accessibilityIdentifier("craving-ring-\(c.2)")
+                HStack(spacing: 0) {
+                    Button { if let u = URL(string: "tel:" + c.2) { openURL(u) } } label: {
+                        PeopleRow(symbol: "phone", label: "Ring \(c.0)", note: c.1, color: tint, trailing: "")
+                    }.buttonStyle(.plain).accessibilityIdentifier("craving-ring-\(c.2)")
+                    Button { if let u = CravingRules.faceTimeURL(c.2) { openURL(u) } } label: {
+                        Label("FaceTime", systemImage: "video").font(.subheadline.weight(.medium)).foregroundStyle(tint)
+                            .padding(.horizontal, 10).frame(minWidth: 44, minHeight: 44)
+                    }.buttonStyle(.plain).padding(.trailing, 6).accessibilityIdentifier("craving-facetime-\(c.2)")
+                }
                 Divider().padding(.leading, 50)
             }
             Button { router.open(.message(nil)) } label: {
@@ -288,7 +297,7 @@ struct CravingEditSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Save") { save() }.accessibilityIdentifier("sheet-save") }
             }
             .alert("Delete this record? The list is worth more whole than tidy.", isPresented: $confirmDelete) {
-                Button("Delete", role: .destructive) { store.remove(.cravings, row.id); dismiss() }
+                Button("Delete", role: .destructive) { store.remove(.cravings, row.id); if People.openCraving(store.rows(.cravings)) == nil { CravingRules.cancelReminder() }; dismiss() }
                 Button("Cancel", role: .cancel) {}
             }
             .onAppear { outcome = row.s("outcome") == "drank" ? "drank" : "passed"; what = row.s("what") }
@@ -302,6 +311,7 @@ struct CravingEditSheet: View {
         r.set("outcome", outcome)
         r.set("what", what.trimmingCharacters(in: .whitespacesAndNewlines))
         store.save(.cravings, r)
+        if People.openCraving(store.rows(.cravings)) == nil { CravingRules.cancelReminder() }
         let out = r
         dismiss()
         saved(out)
@@ -341,6 +351,7 @@ struct CravingBreathSheet: View {
     @State private var started = false
     @State private var stopped = false
     @State private var ticker: Task<Void, Never>?
+    @State private var taps = CravingRules.tapsOn
 
     private var big: Bool { running && state.id != "out" }
 
@@ -365,6 +376,11 @@ struct CravingBreathSheet: View {
                 if store.flag("breathSound") { CravingTones.shared.wake(); if running { CravingTones.shared.play(state.id) } }
             }
             .accessibilityIdentifier("breathe-sound")
+            PeopleChip(label: taps ? "Taps on" : "Taps off", active: taps, color: Theme.craving) {
+                taps.toggle(); CravingRules.setTaps(taps)
+                if taps && running { CravingRules.tap(state.id) }
+            }
+            .accessibilityIdentifier("breathe-taps")
             HStack(spacing: 10) {
                 Button(running ? "Stop" : "Start") { running ? stop() : start() }
                     .buttonStyle(MainButtonStyle(color: Theme.craving)).accessibilityIdentifier("breathe-start")
@@ -388,13 +404,13 @@ struct CravingBreathSheet: View {
         halt()
         CravingTones.shared.wake()                      // the tap is the gesture that wakes the sound
         state = People.Breath(); running = true; stopped = false; started = true
-        CravingTones.shared.play(state.id)
+        CravingTones.shared.play(state.id); CravingRules.tap(state.id)
         // One sleep at a time, never a stack of timers.
         ticker = Task { @MainActor in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 if Task.isCancelled { break }
-                if state.tick() { CravingTones.shared.play(state.id) }
+                if state.tick() { CravingTones.shared.play(state.id); CravingRules.tap(state.id) }
             }
         }
     }
