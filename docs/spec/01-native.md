@@ -202,3 +202,8 @@ New How it works part "Reminders" (`guide-reminders`). Signs added: gold, spouse
 
 ### 16.8 All keys window (3.3, 3 Dec 2026)
 - The AMS-Keys package (project.yml, revision ace3c78; fixed keys: no Open Settings). `AllKeysSheet.swift`: `AllKeysList.cards` (Go to ⌘1–⌘5, Write and find ⌘N ⌘F ⌘, , Help) and the sheet (`Router.showKeys`, `.presentationSizing(.page)`). ⌘? = Go to ▸ Show All Keys (`AppCommands`). Help closes the sheet and opens How it works. Test `Keys33Tests`. The iPhone has no keyboard keys and is unchanged.
+
+### 16.9 The All keys key is ⇧⌘? (3.3.1, 3 Dec 2026)
+- `AppCommands`: Show All Keys now has `.keyboardShortcut("?", modifiers: [.command, .shift])` (3.3 had ⌘ alone); the label in the cards, How it works, What's new and `Keys33Tests` say ⇧⌘?. Same key as in every AMS app. iPad with a hardware keyboard only; iPhone unchanged.
+- AMS-Keys 1.1.0 (revision 9bbb982): the search field has the cursor, Tab goes to Help (no Open Settings: fixed keys), Return = Done, Esc closes.
+- Not tried on a real iPad keyboard; the data test checks the card text only.

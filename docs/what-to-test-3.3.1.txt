@@ -1,0 +1,1 @@
+Big 12S 3.3.1: on an iPad with a keyboard the All keys key is now Shift-Command-? (it was Command-?). Press it: the window opens with the cursor in the search box; Tab goes to Help; Return = Done. The iPhone is unchanged.

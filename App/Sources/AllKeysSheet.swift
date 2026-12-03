@@ -1,7 +1,7 @@
 import SwiftUI
 import AMSKeys
 
-/// 3.3: the shared All keys window (AMS-Keys) with the iPad keyboard's keys. ⌘? (hold ⌘ to see it) opens it.
+/// 3.3: the shared All keys window (AMS-Keys) with the iPad keyboard's keys. ⇧⌘? (hold ⌘ to see it) opens it.
 /// The keys are fixed, so the window has no Open Settings button. Help opens How it works.
 enum AllKeysList {
     struct Line: Equatable { let id: String, symbol: String, title: String, key: String }
@@ -23,7 +23,7 @@ enum AllKeysList {
             l("settings", "gearshape", "Settings", "⌘,"),
         ]),
         Card(title: "Help", lines: [
-            l("keys", "keyboard", "Show all keys", "⌘?"),
+            l("keys", "keyboard", "Show all keys", "⇧⌘?"),
         ]),
     ]
 }

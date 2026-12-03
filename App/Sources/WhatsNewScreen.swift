@@ -10,6 +10,11 @@ struct WhatsNewScreen: View {
     }
 
     private static let current: [(String, [String])] = [
+        ("3.3.1 — 3 December 2026", [
+            "The key for the All keys window is now Shift-Command-? (⇧⌘?), the same key as in every one of my apps. Before, it was written as ⌘?. Hold ⌘ on an iPad with a keyboard and choose Show All Keys to see it.",
+            "In the window the cursor starts in the search box. Tab goes to Help. Return = Done, Esc closes.",
+            "Nothing you wrote is changed, and the iPhone looks as it did.",
+        ]),
         ("3.3 — 3 December 2026", [
             "On an iPad with a keyboard, press ⌘? (or hold ⌘ and choose Show All Keys) and one window lists every key in small cards: Go to, Write and find, Help. Each key stands right after its words, and a search box on top finds one.",
             "Help in that window opens How it works; Done closes it. The keys cannot be changed, so there is no settings button.",

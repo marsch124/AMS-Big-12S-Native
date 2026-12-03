@@ -20,7 +20,7 @@ struct AppCommands: Commands {
                 if r.paths[r.tab]?.last != .settings { r.open(.settings) }
             }.keyboardShortcut(",", modifiers: .command)
             Divider()
-            Button("Show All Keys") { Router.shared.showKeys = true }.keyboardShortcut("?", modifiers: .command)
+            Button("Show All Keys") { Router.shared.showKeys = true }.keyboardShortcut("?", modifiers: [.command, .shift])
         }
     }
 }

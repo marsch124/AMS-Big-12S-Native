@@ -31,7 +31,7 @@ final class Router: ObservableObject {
     @Published var tab: TabID = .today
     /// ⌘N: the note editor, from anywhere.
     @Published var composing = false
-    /// ⌘?: the All keys window (AllKeysSheet.swift).
+    /// ⇧⌘?: the All keys window (AllKeysSheet.swift).
     @Published var showKeys = false
     @Published var paths: [TabID: [Route]] = [.today: [], .read: [], .steps: [], .notes: [], .search: []]
 
