@@ -1,0 +1,1 @@
+Big 12S 3.3: on an iPad with a keyboard, press Command and ? : a window with small cards of keys opens (Go to, Write and find, Help). Type a word in its search box to find a key. Help opens How it works; Done closes it. The iPhone is unchanged.

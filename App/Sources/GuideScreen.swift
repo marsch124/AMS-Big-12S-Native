@@ -132,6 +132,7 @@ struct GuideScreen: View {
             "Each device shows when it last wrote, so you can see that your iPhone and iPad are in step.",
             "Once a month a readable PDF of what you wrote is saved in BU; Make the readable PDF now makes one at any time.",
             "Show the welcome again brings back the three welcome screens.",
+            "On an iPad with a keyboard, ⌘? shows every key in one window.",
             "Your data lives in a folder you choose in iCloud Drive, shared between your iPhone and iPad.",
             "You choose the folder once on each device, in Settings under Where your data lives.",
             "Bring in a backup from the web app, or Create backup to keep a file of your own.",

@@ -31,6 +31,8 @@ final class Router: ObservableObject {
     @Published var tab: TabID = .today
     /// ⌘N: the note editor, from anywhere.
     @Published var composing = false
+    /// ⌘?: the All keys window (AllKeysSheet.swift).
+    @Published var showKeys = false
     @Published var paths: [TabID: [Route]] = [.today: [], .read: [], .steps: [], .notes: [], .search: []]
 
     func path(_ tab: TabID) -> Binding<[Route]> {
@@ -91,6 +93,7 @@ struct RootView: View {
             if p == .background { store.saveNow() }
         }
         .sheet(isPresented: $router.composing) { NoteEditor(note: nil).environmentObject(store) }
+        .sheet(isPresented: $router.showKeys) { AllKeysSheet().environmentObject(router) }
         .fullScreenCover(isPresented: $welcome) { WelcomeView().environmentObject(store) }
         .onChange(of: welcomeSeen) { _, seen in if !seen { welcome = Onboarding.shouldShow(seen: false, isTestRun: false) } }
         .onAppear {
@@ -145,6 +148,7 @@ enum PictureArgs {
             case "meeting": router.open(.meeting)
             case "settings": router.open(.settings)
             case "guide": router.open(.guide)
+            case "keys": router.showKeys = true
             case "whatsNew": router.open(.whatsNew)
             case "traditions": router.open(.traditions)
             case "message": router.open(.message("sponsor"))

@@ -11,8 +11,13 @@ settings:
     DEVELOPMENT_TEAM: D24ENP83QQ
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "3.2"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "3.3"
+    CURRENT_PROJECT_VERSION: "4"
+packages:
+  # 3.3: the shared All keys window, pinned to one commit.
+  AMSKeys:
+    url: https://github.com/marsch124/AMS-Keys
+    revision: ace3c78cc18a34cdb3d21c90a95c66c86cd03972
 targets:
   AMSBig12S:
     type: application
@@ -22,6 +27,7 @@ targets:
       - path: App/Resources
       - path: Shared
     dependencies:
+      - package: AMSKeys
       - target: AMSBig12SWidgets
         embed: true
     entitlements:

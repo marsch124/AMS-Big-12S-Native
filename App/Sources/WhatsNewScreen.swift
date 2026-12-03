@@ -10,6 +10,11 @@ struct WhatsNewScreen: View {
     }
 
     private static let current: [(String, [String])] = [
+        ("3.3 — 3 December 2026", [
+            "On an iPad with a keyboard, press ⌘? (or hold ⌘ and choose Show All Keys) and one window lists every key in small cards: Go to, Write and find, Help. Each key stands right after its words, and a search box on top finds one.",
+            "Help in that window opens How it works; Done closes it. The keys cannot be changed, so there is no settings button.",
+            "Nothing you wrote is changed, and the iPhone looks as it did.",
+        ]),
         ("3.2 — 29 November 2026", [
             "This is the biggest round since the native app began: 36 things, grouped below by what they help with.",
             "Nothing you wrote is changed. Everything new sits beside what was there.",

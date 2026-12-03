@@ -199,3 +199,6 @@ Targets: the app and a widget extension `Widgets` (bundle id `io.github.marsch12
 
 ### 16.7 Help screens
 New How it works part "Reminders" (`guide-reminders`). Signs added: gold, spouse pill, highlight colours, blue tick and empty circle on stories, swipe right and left on a note, Arrange handles, the Live Activity, the clock on "n earlier".
+
+### 16.8 All keys window (3.3, 3 Dec 2026)
+- The AMS-Keys package (project.yml, revision ace3c78; fixed keys: no Open Settings). `AllKeysSheet.swift`: `AllKeysList.cards` (Go to ⌘1–⌘5, Write and find ⌘N ⌘F ⌘, , Help) and the sheet (`Router.showKeys`, `.presentationSizing(.page)`). ⌘? = Go to ▸ Show All Keys (`AppCommands`). Help closes the sheet and opens How it works. Test `Keys33Tests`. The iPhone has no keyboard keys and is unchanged.
