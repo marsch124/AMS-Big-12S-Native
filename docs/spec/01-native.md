@@ -207,3 +207,7 @@ New How it works part "Reminders" (`guide-reminders`). Signs added: gold, spouse
 - `AppCommands`: Show All Keys now has `.keyboardShortcut("?", modifiers: [.command, .shift])` (3.3 had ⌘ alone); the label in the cards, How it works, What's new and `Keys33Tests` say ⇧⌘?. Same key as in every AMS app. iPad with a hardware keyboard only; iPhone unchanged.
 - AMS-Keys 1.1.0 (revision 9bbb982): the search field has the cursor, Tab goes to Help (no Open Settings: fixed keys), Return = Done, Esc closes.
 - Not tried on a real iPad keyboard; the data test checks the card text only.
+
+### 16.10 The All keys window fits every screen (3.3.2, 8 Dec 2026)
+- AMS-Keys 1.1.3 (revision 74875a1): the page measures its room. 656 points or more = two columns as on the Mac; 440 up to 656 = two columns only if every line fits whole, else one; under 440 (every iPhone) = one column that scrolls when tall. Before (1.1.0), the page was held 680 points wide, so on an iPhone and on an upright iPad it was cut left and right. The Mac window is unchanged (all of this is behind `#if !os(macOS)`).
+- Looked at on iPhone 17 Pro and iPad Pro 11, day and night. No data rule changed, so no new data test.
