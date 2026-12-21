@@ -39,7 +39,6 @@ enum WalkGlance {
         let title = Library.shared.passage()?["sectionTitle"]?.string
         let f = make(gratitude: store.rows(.gratitude), passageTitle: title, today: Day.iso())
         if var a = last { a.updated = f.updated; if a == f { return } }
-        last = f
         Task.detached(priority: .utility) {
             guard let root = FileManager.default.url(forUbiquityContainerIdentifier: container),
                   let raw = try? JSONEncoder().encode(f) else {
@@ -48,8 +47,10 @@ enum WalkGlance {
             }
             let dir = root.appendingPathComponent("Documents/Glance")
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            do { try raw.write(to: dir.appendingPathComponent("big12s.json"), options: .atomic) }
-            catch { NSLog("WalkGlance: could not write big12s.json: \(error.localizedDescription)") }
+            do {
+                try raw.write(to: dir.appendingPathComponent("big12s.json"), options: .atomic)
+                await MainActor.run { last = f }   // remembered only after a successful write
+            } catch { NSLog("WalkGlance: could not write big12s.json: \(error.localizedDescription)") }
         }
     }
 }
