@@ -211,3 +211,24 @@ New How it works part "Reminders" (`guide-reminders`). Signs added: gold, spouse
 ### 16.10 The All keys window fits every screen (3.3.2, 8 Dec 2026)
 - AMS-Keys 1.1.3 (revision 74875a1): the page measures its room. 656 points or more = two columns as on the Mac; 440 up to 656 = two columns only if every line fits whole, else one; under 440 (every iPhone) = one column that scrolls when tall. Before (1.1.0), the page was held 680 points wide, so on an iPhone and on an upright iPad it was cut left and right. The Mac window is unchanged (all of this is behind `#if !os(macOS)`).
 - Looked at on iPhone 17 Pro and iPad Pro 11, day and night. No data rule changed, so no new data test.
+
+## 17. Version 3.4 (build 7, 21 Dec 2026) — the Walk Through file
+
+The app writes one small file for AMS Walk Through's live Board: `Documents/Glance/big12s.json` in the iCloud container `iCloud.com.schabbauer.AMSWalkThrough` (added next to the app's own container in `project.yml` and the `.entitlements` file, both `icloud-container-identifiers` and `ubiquity-container-identifiers`). Code: `App/Sources/WalkGlance.swift`.
+
+When it is written: after every save (`Store.saveNow`) and when the app becomes active; only when the content changed (the last value is kept in memory, `updated` ignored); off the main thread; atomic; the folder is created if missing; with no container, nothing is written and one log line says so. Test runs never write.
+
+"Today" = the device's local calendar day (`Day.iso()`), the same day the front page's "Three good things today" card uses.
+
+Fields:
+- `tile`: always `big12s`.
+- `figure`: `n of 3` — gratitude lines written today (0–3).
+- `line`: "Three good things today", or "Three good things written" when all three are.
+- `week`: 7 numbers, oldest first, lines written per day (0–3) for the last 7 days, today last.
+- `doneToday`: true when all three are written (Walk Through's step "Big 12S — Today" ticks itself).
+- `needsYou`: always false — the app never asks for attention through the Board.
+- `details`: "Three good things: n of 3 written" (or "all three written"), and "Today's passage: <place in the book>".
+- `updated`: ISO 8601 time of writing. `day`: the local day, yyyy-MM-dd.
+- No `change`, `trend`, `bar` or `dots`. Nothing about cravings, check-ins, notes or people is ever written (tone: no streaks, no "missed").
+
+Test: `WalkGlanceTests` (invented values): figure, line, week order, doneToday, details, the optional fields stay out of the file.

@@ -240,6 +240,7 @@ final class Store: ObservableObject {
         dailySafetyCopy()
         refreshCloudState()
         CravingLive.sync(self)
+        WalkGlance.write(self)
     }
 
     // MARK: Safety copies — each one read back before it counts

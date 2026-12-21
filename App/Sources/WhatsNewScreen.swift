@@ -10,6 +10,11 @@ struct WhatsNewScreen: View {
     }
 
     private static let current: [(String, [String])] = [
+        ("3.4 — 21 December 2026", [
+            "Walk Through's Board now shows your \"Three good things today\": how many of the three you have written (for example 2 of 3), a small line of the last seven days, and today's passage.",
+            "When all three are written, the step \"Big 12S — Today\" in Walk Through ticks itself. It never asks you for anything and says nothing about cravings.",
+            "It is a small file the app keeps in iCloud for Walk Through. Nothing you wrote leaves your own iCloud, and nothing else in the app changed.",
+        ]),
         ("3.3.2 — 8 December 2026", [
             "The All keys window now fits the screen. Before, it was cut off on the left and right on an iPhone, and cut on the right on an iPad standing upright beside the side bar. Now on an iPhone the cards stand one under the other and scroll if they are tall; on a wide iPad they stand in two columns as before.",
             "Nothing else changed, and nothing you wrote is touched.",

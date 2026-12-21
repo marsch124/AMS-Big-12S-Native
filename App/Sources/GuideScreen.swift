@@ -130,6 +130,7 @@ struct GuideScreen: View {
             "Put in your people’s names and numbers (From Contacts fills them in), your first day, your rules and your own list of what helps.",
             "Reminders sets the time for today’s passage and for steps ten and eleven, on this device only.",
             "Each device shows when it last wrote, so you can see that your iPhone and iPad are in step.",
+            "If you use my Walk Through app, its Board shows how many of your three good things are written today, and today’s passage.",
             "Once a month a readable PDF of what you wrote is saved in BU; Make the readable PDF now makes one at any time.",
             "Show the welcome again brings back the three welcome screens.",
             "On an iPad with a keyboard, ⇧⌘? shows every key in one window: two columns when there is room, one column under each other when there is not.",

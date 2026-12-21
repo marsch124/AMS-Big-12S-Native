@@ -5,6 +5,7 @@
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
 		<string>iCloud.io.github.marsch124.amsbig12s</string>
+		<string>iCloud.com.schabbauer.AMSWalkThrough</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>
@@ -13,6 +14,7 @@
 	<key>com.apple.developer.ubiquity-container-identifiers</key>
 	<array>
 		<string>iCloud.io.github.marsch124.amsbig12s</string>
+		<string>iCloud.com.schabbauer.AMSWalkThrough</string>
 	</array>
 </dict>
 </plist>

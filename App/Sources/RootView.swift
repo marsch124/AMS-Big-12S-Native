@@ -89,7 +89,7 @@ struct RootView: View {
         .environmentObject(router)
         .overlay(alignment: .bottom) { ToastView() }
         .onChange(of: phase) { _, p in
-            if p == .active { store.recordVisit(); if !store.isTestRun { store.syncNow(); Monthly.runIfDue(store) } }
+            if p == .active { store.recordVisit(); WalkGlance.write(store); if !store.isTestRun { store.syncNow(); Monthly.runIfDue(store) } }
             if p == .background { store.saveNow() }
         }
         .sheet(isPresented: $router.composing) { NoteEditor(note: nil).environmentObject(store) }
